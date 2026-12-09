@@ -236,12 +236,14 @@ I compared the Pratt, Warren, and raised-center Pratt–Warren **as drawn**, usi
 
 ![Same-scale comparison of the Pratt, Warren, and Pratt–Warren, showing member counts and the estimated mass of both side trusses.]({{ '/assets/images/truss-comparison/concept-comparison.png' | relative_url }})
 
-| Concept | Mass of both side trusses | Minimum buckling factor of safety | Maximum deck deflection |
+Mass is for both side trusses. The buckling factor of safety (FoS) is the lowest for any compression member, and deflection is the maximum along the deck.
+
+| Truss | Mass (kg) | Buckling FoS | Deflection (mm) |
 |---|---:|---:|---:|
-| Pratt | 257 kg | 2.49 | 2.91 mm |
-| Warren | 270 kg | **4.18** | 2.98 mm |
-| **Pratt–Warren** | **240 kg** | 2.58 | **2.43 mm** |
-| Course targets | Minimize mass | At least 2.00 | At most 25 mm |
+| Pratt | 257 | 2.49 | 2.91 |
+| Warren | 270 | **4.18** | 2.98 |
+| **Pratt–Warren** | **240** | 2.58 | **2.43** |
+| Course targets | Minimize | ≥ 2.00 | ≤ 25 |
 
 I used **2 × 2 × 0.065 in. ASTM A500 Grade C square tubing** throughout, with $A=296.77\,\mathrm{mm^2}$, $I=117{,}793\,\mathrm{mm^4}$, and $E=200{,}000\,\mathrm{N/mm^2}$. Each planar model has a pin at $B_0$, a roller at $B_6$, and 15 kN of pedestrian load on one side truss. The deck joint loads are 1.25 kN at each end and 2.50 kN at each of the five interior joints. For the buckling comparison I used $K=1.0$ and assumed lateral restraint at the member ends. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
