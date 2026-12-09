@@ -360,7 +360,7 @@ I compared the original Pratt with the selected Pratt–Warren using the same $1
 | Minimum Euler buckling FoS | $2.83$ | $\mathbf{2.94}$ | $\geq 2.00$ |
 | Maximum deck deflection (mm) | $2.91$ | $\mathbf{2.43}$ | $\leq 25$ |
 
-**Buckling.** I divided the Euler critical load by the magnitude of the compressive force for each member. The Pratt’s end post governs at $22.68/8.00\approx2.83$. The Pratt–Warren’s sloping top chord governs at $23.25/7.91\approx2.94$.
+**Buckling.** I divided the Euler critical load by the magnitude of the compressive force for each member. The Pratt’s end post governs at $22.68/8.0039\approx2.83$. The Pratt–Warren’s sloping top chord governs at $23.25/7.91\approx2.94$.
 
 **Deflection.** I used the unit-load method for both layouts. Midspan governs in both, with $2.91\,\mathrm{mm}$ downward for the Pratt and $2.43\,\mathrm{mm}$ for the Pratt–Warren.
 
