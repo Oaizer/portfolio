@@ -445,6 +445,83 @@ Repeating the unit-load calculation at the other deck joints gives $1.60\,\mathr
 
 </details>
 
+<details id="verification-with-self-weight" class="bridge-section" markdown="1">
+<summary><h2>Verification with member self-weight</h2></summary>
+
+I added the weight of the steel members to the pedestrian load and repeated the checks on one side truss. Each of the two matching trusses carries $15.00\,\mathrm{kN}$ of pedestrian load and the weight of its own tubing.
+
+### Splitting each member’s weight
+
+The tube has a catalog mass per meter of $\mu=2.485\,\mathrm{kg/m}$. I assigned half of each member’s mass to each of its two joints, then multiplied the mass at each joint by $g=9.81\,\mathrm{m/s^2}$ to get its downward force. For example, the $2.00\,\mathrm{m}$ member $B_0B_1$ contributes about $2.485\,\mathrm{kg}$ to each end joint, or $0.02438\,\mathrm{kN}$ downward at each end. In general, the weight assigned to a joint $j$ is
+
+<div class="bridge-equations">$$
+  W_j=\frac{g}{2}\sum_{i\text{ meeting }j}\mu L_i.
+$$</div>
+
+At $B_0$, the members meeting the joint are $B_0B_1$ and $B_0T_1$. Half of their combined mass is $\mu(2+\sqrt{8})/2=6.000\,\mathrm{kg}$, giving $0.05886\,\mathrm{kN}$ downward. In the table, each value applies to **one** joint, including where two joint labels share a row.
+
+| Joint(s) | Mass (kg) | Self-weight (kN) | Pedestrian (kN) | Total (kN) |
+|---|---:|---:|---:|---:|
+| $B_0$, $B_6$ | $6.000$ | $0.05886$ | $1.25$ | $1.30886$ |
+| $B_1$, $B_5$ | $7.456$ | $0.07314$ | $2.50$ | $2.57314$ |
+| $B_2$, $B_4$ | $12.415$ | $0.12179$ | $2.50$ | $2.62179$ |
+| $B_3$ | $12.829$ | $0.12586$ | $2.50$ | $2.62586$ |
+| $T_1$, $T_4$ | $13.444$ | $0.13189$ | $0.00$ | $0.13189$ |
+| $T_2$, $T_3$ | $14.274$ | $0.14003$ | $0.00$ | $0.14003$ |
+
+The joint weights add to $1.17725\,\mathrm{kN}$ for one side truss, so the total downward load is $16.17725\,\mathrm{kN}$. The loads are symmetric, giving equal upward reactions of $8.08863\,\mathrm{kN}$ and zero horizontal reaction at the pin.
+
+### Combined member forces and strength checks
+
+I used the updated reactions and joint loads in the same method-of-joints equations. At $B_0$, for example, the combined downward load is $1.30886\,\mathrm{kN}$.
+
+<div class="bridge-equations">$$\begin{aligned}
+  \sum F_y &= 8.08863-1.30886
+      + \frac{N_{B_0T_1}}{\sqrt{2}}=0,\\
+  N_{B_0T_1}&\approx-9.5880\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+The table gives the signed force and stress for each member. For the last column, I used the updated forces in the unit-load calculation. A row with two members includes both of their deflection contributions.
+
+| Members | Force each (kN) | Stress each (MPa) | Midspan contribution (mm) |
+|---|---:|---:|---:|
+| $B_0B_1$, $B_5B_6$ | $+6.7798$ | $22.84$ | $0.22845$ |
+| $B_1B_2$, $B_4B_5$ | $+6.7798$ | $22.84$ | $0.22845$ |
+| $B_2B_3$, $B_3B_4$ | $+7.7207$ | $26.02$ | $0.43359$ |
+| $B_0T_1$, $T_4B_6$ | $-9.5880$ | $-32.31$ | $0.64615$ |
+| $T_1T_2$, $T_3T_4$ | $-8.5812$ | $-28.92$ | $0.72288$ |
+| $T_2T_3$ | $-8.1583$ | $-27.49$ | $0.27490$ |
+| $B_1T_1$, $B_5T_4$ | $+2.5731$ | $8.67$ | $0.00000$ |
+| $B_2T_1$, $B_4T_4$ | $+1.9249$ | $6.49$ | $0.06486$ |
+| $B_2T_2$, $B_4T_3$ | $+1.3289$ | $4.48$ | $-0.03731$ |
+| $B_3T_2$, $B_3T_3$ | $+1.3839$ | $4.66$ | $0.07772$ |
+| **Midspan deflection** | | | **$2.63968$** |
+
+**Yielding.** Using $A=296.77\,\mathrm{mm^2}$ and $\sigma=N/A$, the highest stress magnitude is $32.31\,\mathrm{MPa}$ in the inclined end posts. The minimum yield factor of safety is $345/32.31\approx10.68$.
+
+**Euler buckling.** I used $P_{\mathrm{cr}}=\pi^2EI/(KL)^2$ with $K=1.0$ and the same assumed lateral restraint at the member ends. The Euler loads depend on the sections and unbraced lengths. I divided those loads by the updated compression forces.
+
+| Compression members | Force magnitude (kN) | Euler load (kN) | Factor of safety |
+|---|---:|---:|---:|
+| Inclined end posts | $9.5880$ | $29.06$ | $3.03$ |
+| Sloping top chord | $8.5812$ | $23.25$ | **$2.71$** |
+| Horizontal top chord | $8.1583$ | $58.13$ | $7.13$ |
+
+### Combined-load deflection
+
+The virtual unit-load forces $n_i$ stay the same because the truss geometry and supports are the same. I replaced the real forces $N_i$ with the combined-load forces in $\delta_{B_3}=\sum_i N_i n_i L_i/(EA)$. For example, the two sloping top-chord members each have $n_i=-0.79057$ and contribute together
+
+<div class="bridge-equations">$$
+  \frac{2(-8581.2)(-0.79057)(3162.28)}
+       {(200{,}000)(296.77)} \approx 0.72288\,\mathrm{mm}.
+$$</div>
+
+The sum in the member table gives $2.64\,\mathrm{mm}$ downward at $B_3$. Checking the other deck joints gives $1.80\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.46\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. Midspan still governs.
+
+With pedestrian load and the steel members’ self-weight, the truss meets the modeled requirements. The minimum factor of safety is **$2.71$** against a requirement of **$2.0$**, and the maximum deck deflection is **$2.64\,\mathrm{mm}$** against a limit of **$25\,\mathrm{mm}$**.
+
+</details>
+
 </section>
 
 <script>
