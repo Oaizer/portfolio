@@ -569,7 +569,7 @@ I chose the Pratt–Warren because it uses about $27\,\mathrm{kg}$ less steel fr
 <details class="pratt-calculations" markdown="1">
 <summary>Show the Pratt calculations</summary>
 
-![Dimensioned 12 m Pratt truss elevation with the bottom joints B0 to B6 and top joints T1 to T5.]({{ '/assets/images/pratt-comparison-elevation.png' | relative_url }})
+![Pratt truss elevation with a 12.0 m span, six 2.0 m panels, and a 2.5 m height. Bottom joints B0 through B6 and top joints T1 through T5 are labeled, with a pin at B0 and a roller at B6.]({{ '/assets/images/pratt-calculation-elevation.png' | relative_url }})
 
 #### Pratt mass
 
