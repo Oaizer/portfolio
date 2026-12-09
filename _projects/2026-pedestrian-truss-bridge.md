@@ -56,7 +56,7 @@ The raised-center truss combines Pratt-style outer panels with Warren-style diag
 
 ![Pratt–Warren side truss with seven downward deck-joint loads, two upward support reactions, and zero horizontal reaction at the pin.]({{ '/assets/images/pedestrian-truss-loads.png' | relative_url }})
 
-The two side trusses share the 30 kN pedestrian load equally. For one truss, the equivalent deck-joint loads are **1.25 kN downward at each end joint** and **2.50 kN downward at each of the five interior joints**, totaling 15.00 kN. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. This load case covers pedestrian loading.
+The two side trusses share the 30 kN pedestrian load equally. For one truss, the equivalent deck-joint loads are **1.25 kN downward at each end joint** and **2.50 kN downward at each of the five interior joints**, totaling 15.00 kN. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. This diagram shows the pedestrian-only baseline. The [combined-load check](#verification-with-self-weight) includes the framing weight.
 
 </details>
 
@@ -111,7 +111,8 @@ The blue arrows in the joint diagrams show assumed tension directions toward the
     min-width: 0;
   }
   .bridge-joint-step h4 { margin-top: 0; }
-  .bridge-equations { overflow-x: auto; }
+  .bridge-equations,
+  .bridge-table-wrap { overflow-x: auto; }
   .bridge-equations .katex-display {
     margin: 0.65rem 0;
   }
@@ -259,21 +260,47 @@ The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A50
     \frac{P_{\mathrm{cr}}}{\lvert N\rvert} = \frac{23.25}{7.91} \approx 2.94.
 \end{aligned}$$</div>
 
-The trial tube meets the **2.0 factor of safety** in the Euler buckling check for this pedestrian load case and the assumed restraint.
+The trial tube meets the **2.0 factor of safety** under pedestrian load. The [combined-load check](#updated-euler-buckling-check) includes the weight of the crossbeams and bracing.
+
+</details>
+
+<details id="lateral-bracing" class="bridge-section" markdown="1">
+<summary><h2>Lateral bracing</h2></summary>
+
+![Deck and upper plans showing X-bracing between the two side trusses. A transverse end-frame elevation shows a clear walkway opening and moment connections at the four corners.]({{ '/assets/images/bridge-transverse-bracing.png' | relative_url }})
+
+The two side trusses are $2.0\,\mathrm{m}$ apart. Crossbeams connect them at every deck joint, with X-braces beneath the walking surface. Transverse ties and X-braces connect the upper chords. In each plan, the diagonals turn the bays into triangles so sideways movement requires the braces to stretch or shorten.
+
+At the upper level, the braces carry lateral forces toward the transverse end frames at $x=2\,\mathrm{m}$ and $x=10\,\mathrm{m}$. The side-truss verticals, deck crossbeam, and upper tie at each of those stations form a frame with moment-resisting corners. This leaves the pedestrian opening clear. The frame transfers load to the braced deck and then to bearings that restrain transverse movement. The roller end can still move along the span.
+
+The upper bracing is placed at the chord joints to provide the lateral restraint assumed in the Euler check. That check uses the distance between adjacent joints as the unbraced length. Connection design and lateral load capacity are outside this analysis. [NSBA steel truss bridge analysis guide](https://www.aisc.org/media/4j2nedzg/g132-2024-guidelines-for-steel-truss-bridge-analysis_comp.pdf#page=21)
 
 </details>
 
 <details id="structural-mass-calculation" class="bridge-section" markdown="1">
 <summary><h2>Structural mass calculation</h2></summary>
 
-The combined member length is **96.575 m** across both side trusses. Using **2 × 2 × 0.065 in. square steel tube** for every member, the catalog mass per meter is **2.485 kg/m**. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
+I multiplied each member group's combined length by its catalog mass per meter. The side trusses, transverse upper ties, and X-braces use **2 × 2 × 0.065 in.** square HSS ($2.485\,\mathrm{kg/m}$). The deck crossbeams use **3 × 3 × 1/8 in.** square HSS ($7.069\,\mathrm{kg/m}$). Both are ASTM A500 Grade C steel. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
-<div class="bridge-equations">$$
-  m_{\mathrm{trusses}} = (96.575\,\mathrm{m})(2.485\,\mathrm{kg/m})
-    \approx 240\,\mathrm{kg}.
-$$</div>
+There are seven $2\,\mathrm{m}$ deck crossbeams and four $2\,\mathrm{m}$ upper ties. The six deck bays and the center upper bay each have two diagonals of length $\sqrt{2^2+2^2}=\sqrt{8}\,\mathrm{m}$. Each of the two outer upper bays has two diagonals of length $\sqrt{3^2+2^2+1^2}=\sqrt{14}\,\mathrm{m}$ because the upper chord changes height by $1\,\mathrm{m}$.
+
+| Members | Total length (m) | Mass per meter (kg/m) | Mass (kg) |
+|---|---:|---:|---:|
+| Side-truss members | $96.575$ | $2.485$ | $240.01$ |
+| Deck crossbeams | $14.000$ | $7.069$ | $98.96$ |
+| Deck X-braces | $33.941$ | $2.485$ | $84.35$ |
+| Top transverse ties | $8.000$ | $2.485$ | $19.88$ |
+| Top X-braces | $20.623$ | $2.485$ | $51.25$ |
+
+<div class="bridge-equations">$$\begin{aligned}
+m_{\mathrm{steel}} &= \sum_i \mu_i L_i = 494.46\,\mathrm{kg},\\
+W_{\mathrm{steel}} &= m_{\mathrm{steel}}g = 4.851\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+The total covers the steel framing on both sides, including the crossbeams and braces. Decking, railings, and connections would add weight.
 
 </details>
+
 
 <details id="vertical-deflection" class="bridge-section" markdown="1">
 <summary><h2>Vertical deflection</h2></summary>
@@ -345,183 +372,217 @@ I repeated the calculation with the virtual load at $B_1$ and $B_2$. For a load 
 | $B_2$, $B_4$ | $2.27$ |
 | $B_3$ | **$2.43$** |
 
-Midspan governs at **$2.43\,\mathrm{mm}$ downward**, below the **$25\,\mathrm{mm}$ limit** for the pedestrian load case.
-
-</details>
-
-<details id="design-comparison" class="bridge-section" markdown="1">
-<summary><h2>Design comparison</h2></summary>
-
-I compared the original Pratt with the selected Pratt–Warren using the same $12\,\mathrm{m}$ span, square steel tube, pedestrian load, and support and restraint assumptions. The table reports the combined mass of both side trusses.
-
-| Metric | Pratt | Pratt–Warren | Target |
-|---|---:|---:|---:|
-| Truss mass (kg) | $257$ | $\mathbf{240}$ | Minimize |
-| Minimum Euler buckling FoS | $2.83$ | $\mathbf{2.94}$ | $\geq 2.00$ |
-| Maximum deck deflection (mm) | $2.91$ | $\mathbf{2.43}$ | $\leq 25$ |
-
-**Buckling.** I divided the Euler critical load by the magnitude of the compressive force for each member. The Pratt’s end post governs at $22.68/8.0039\approx2.83$. The Pratt–Warren’s sloping top chord governs at $23.25/7.91\approx2.94$.
-
-**Deflection.** I used the unit-load method for both layouts. Midspan governs in both, with $2.91\,\mathrm{mm}$ downward for the Pratt and $2.43\,\mathrm{mm}$ for the Pratt–Warren.
-
-I chose the Pratt–Warren because it uses **about $17\,\mathrm{kg}$ less steel** for the two side trusses while meeting both targets under the pedestrian load. It also deflects $0.48\,\mathrm{mm}$ less at midspan.
-
-<details class="pratt-calculations" markdown="1">
-<summary>Show the Pratt calculations</summary>
-
-![Dimensioned 12 m Pratt truss elevation with the bottom joints B0 to B6 and top joints T1 to T5.]({{ '/assets/images/pratt-comparison-elevation.png' | relative_url }})
-
-### Pratt mass
-
-One side has six $2.0\,\mathrm{m}$ bottom-chord members, four $2.0\,\mathrm{m}$ top-chord members, five $2.5\,\mathrm{m}$ verticals, and six inclined members. Each inclined member has a $2.0\,\mathrm{m}$ run and a $2.5\,\mathrm{m}$ rise or drop.
-
-<div class="bridge-equations">$$\begin{aligned}
-  L_{\mathrm{side}} &= 6(2)+4(2)+5(2.5)+6\sqrt{2^2+2.5^2}\\
-  &\approx 51.709\,\mathrm{m},\\
-  m_{\mathrm{trusses}}
-  &=2(51.709\,\mathrm{m})(2.485\,\mathrm{kg/m})\\
-  &\approx 257\,\mathrm{kg}.
-\end{aligned}$$</div>
-
-### Pratt compression and buckling
-
-The pedestrian load gives $7.50\,\mathrm{kN}$ upward at each support. At $B_0$, the downward $1.25\,\mathrm{kN}$ joint load leaves a net $6.25\,\mathrm{kN}$ upward. The end post $B_0T_1$ is $3.2016\,\mathrm{m}$ long. If tension is positive, its vertical force component and the resulting axial force are
-
-<div class="bridge-equations">$$\begin{aligned}
-  \sum F_y &= 6.25 + N_{B_0T_1}\frac{2.5}{3.2016}=0,\\
-  N_{B_0T_1} &\approx -8.0039\,\mathrm{kN}.
-\end{aligned}$$</div>
-
-I solved the other joints using the same force-component equations. For the end post, I used $K=1.0$, $E=200{,}000\,\mathrm{N/mm^2}$, and $I=117{,}793\,\mathrm{mm^4}$ with lateral restraint at both ends.
-
-<div class="bridge-equations">$$\begin{aligned}
-  P_{\mathrm{cr}}&=\frac{\pi^2EI}{(KL)^2}
-      =22.68\,\mathrm{kN},\\
-  \mathrm{FoS}&=\frac{P_{\mathrm{cr}}}{\lvert N\rvert}
-            =\frac{22.68}{8.0039}\approx2.83.
-\end{aligned}$$</div>
-
-I applied the same Euler equation to every compression pair, using each member’s length and force. The end posts have the lowest factor of safety.
-
-| Compression pair | $\lvert N\rvert$ (kN) | $P_{\mathrm{cr}}$ (kN) | FoS |
-|---|---:|---:|---:|
-| $B_0T_1$, $T_5B_6$ | $8.0039$ | $22.68$ | $\mathbf{2.83}$ |
-| $T_1T_2$, $T_4T_5$ | $8.00$ | $58.13$ | $7.27$ |
-| $T_2T_3$, $T_3T_4$ | $9.00$ | $58.13$ | $6.46$ |
-| $B_2T_2$, $B_4T_4$ | $1.25$ | $37.20$ | $29.76$ |
-
-### Pratt deflection
-
-A virtual $1.00\,\mathrm{kN}$ load at $B_3$ gives an upward reaction of $0.50\,\mathrm{kN}$ at each support. Solving vertical equilibrium at $B_0$ again gives the normalized virtual end-post force $n_{B_0T_1}=-0.50(3.2016/2.5)\approx-0.64031$. With $N_i$ in N and $L_i$ in mm, the two end posts contribute the following amount to the midspan deflection.
-
-<div class="bridge-equations">$$\begin{aligned}
-  \delta_{B_3} &= \sum_i\frac{N_i n_i L_i}{EA},\\
-  \delta_{\mathrm{end\,posts}}
-  &=\frac{2(-8003.9)(-0.64031)(3201.6)}
-          {(200{,}000)(296.77)}\\
-  &\approx 0.5529\,\mathrm{mm}.
-\end{aligned}$$</div>
-
-The table accounts for all 21 members. For paired members, $L_i$, $N_i$, and $n_i$ apply to each member. The last column includes both contributions. I used unrounded values when summing the rows.
-
-| Members | $L_i$ (m) | $N_i$ (kN) | $n_i$ | Row sum (mm) |
-|---|---:|---:|---:|---:|
-| $B_0B_1$, $B_5B_6$ | $2.000$ | $5.0000$ | $0.40000$ | $0.1348$ |
-| $B_1B_2$, $B_4B_5$ | $2.000$ | $5.0000$ | $0.40000$ | $0.1348$ |
-| $B_2B_3$, $B_3B_4$ | $2.000$ | $8.0000$ | $0.80000$ | $0.4313$ |
-| $B_0T_1$, $T_5B_6$ | $3.202$ | $-8.0039$ | $-0.64031$ | $0.5529$ |
-| $T_1T_2$, $T_4T_5$ | $2.000$ | $-8.0000$ | $-0.80000$ | $0.4313$ |
-| $T_2T_3$, $T_3T_4$ | $2.000$ | $-9.0000$ | $-1.20000$ | $0.7278$ |
-| $B_1T_1$, $B_5T_5$ | $2.500$ | $2.5000$ | $0.00000$ | $0.0000$ |
-| $B_2T_2$, $B_4T_4$ | $2.500$ | $-1.2500$ | $-0.50000$ | $0.0526$ |
-| $B_3T_3$ | $2.500$ | $0.0000$ | $0.00000$ | $0.0000$ |
-| $T_1B_2$, $T_5B_4$ | $3.202$ | $4.8023$ | $0.64031$ | $0.3317$ |
-| $T_2B_3$, $T_4B_3$ | $3.202$ | $1.6008$ | $0.64031$ | $0.1106$ |
-| **Midspan deflection** | | | | **$2.9078$** |
-
-Repeating the unit-load calculation at the other deck joints gives $1.60\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.50\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. The largest deck deflection is **$2.91\,\mathrm{mm}$ downward at $B_3$**.
-
-</details>
+Midspan governs at **$2.43\,\mathrm{mm}$ downward**, below the **$25\,\mathrm{mm}$ limit** for the pedestrian load case. The [combined-load check](#updated-vertical-deflection) adds the framing weight and local bending of the floor beam.
 
 </details>
 
 <details id="verification-with-self-weight" class="bridge-section" markdown="1">
 <summary><h2>Verification with member self-weight</h2></summary>
 
-I added the weight of the steel members to the pedestrian load and repeated the checks on one side truss. Each of the two matching trusses carries $15.00\,\mathrm{kN}$ of pedestrian load and the weight of its own tubing.
+I added the steel framing weight to the pedestrian loads and resolved the side-truss forces. The loads and framing are symmetric across the width, so one side truss carries half the total.
 
-### Splitting each member’s weight
+### Joint loads and support reactions
 
-The tube has a catalog mass per meter of $\mu=2.485\,\mathrm{kg/m}$. I assigned half of each member’s mass to each of its two joints, then multiplied the mass at each joint by $g=9.81\,\mathrm{m/s^2}$ to get its downward force. For example, the $2.00\,\mathrm{m}$ member $B_0B_1$ contributes about $2.485\,\mathrm{kg}$ to each end joint, or $0.02438\,\mathrm{kN}$ downward at each end. In general, the weight assigned to a joint $j$ is
-
-<div class="bridge-equations">$$
-  W_j=\frac{g}{2}\sum_{i\text{ meeting }j}\mu L_i.
-$$</div>
-
-At $B_0$, the members meeting the joint are $B_0B_1$ and $B_0T_1$. Half of their combined mass is $\mu(2+\sqrt{8})/2=6.000\,\mathrm{kg}$, giving $0.05886\,\mathrm{kN}$ downward. In the table, each value applies to **one** joint, including where two joint labels share a row.
-
-| Joint(s) | Mass (kg) | Self-weight (kN) | Pedestrian (kN) | Total (kN) |
-|---|---:|---:|---:|---:|
-| $B_0$, $B_6$ | $6.000$ | $0.05886$ | $1.25$ | $1.30886$ |
-| $B_1$, $B_5$ | $7.456$ | $0.07314$ | $2.50$ | $2.57314$ |
-| $B_2$, $B_4$ | $12.415$ | $0.12179$ | $2.50$ | $2.62179$ |
-| $B_3$ | $12.829$ | $0.12586$ | $2.50$ | $2.62586$ |
-| $T_1$, $T_4$ | $13.444$ | $0.13189$ | $0.00$ | $0.13189$ |
-| $T_2$, $T_3$ | $14.274$ | $0.14003$ | $0.00$ | $0.14003$ |
-
-The joint weights add to $1.17725\,\mathrm{kN}$ for one side truss, so the total downward load is $16.17725\,\mathrm{kN}$. The loads are symmetric, giving equal upward reactions of $8.08863\,\mathrm{kN}$ and zero horizontal reaction at the pin.
-
-### Combined member forces and strength checks
-
-I used the updated reactions and joint loads in the same method-of-joints equations. At $B_0$, for example, the combined downward load is $1.30886\,\mathrm{kN}$.
+For each joint I assigned half the mass of every member that ends there. For example, $B_0$ receives half the mass of $B_0B_1$, the inclined end post, one crossbeam, and one deck diagonal. Let $\mu=2.485\,\mathrm{kg/m}$ for the smaller tube and $\mu_b=7.069\,\mathrm{kg/m}$ for the crossbeam. The lengths in this calculation are in meters.
 
 <div class="bridge-equations">$$\begin{aligned}
-  \sum F_y &= 8.08863-1.30886
-      + \frac{N_{B_0T_1}}{\sqrt{2}}=0,\\
-  N_{B_0T_1}&\approx-9.5880\,\mathrm{kN}.
+m_j &= \tfrac12\sum_{i\ \mathrm{at}\ j}\mu_iL_i, \qquad W_j = m_jg,\\
+m_{B_0} &= \tfrac{\mu}{2}(2+\sqrt8)+\tfrac{\mu_b}{2}(2)
+               +\tfrac{\mu}{2}\sqrt8\\
+        &= 16.583\,\mathrm{kg}, \qquad W_{B_0}=0.16268\,\mathrm{kN}.
 \end{aligned}$$</div>
 
-The table gives the signed force and stress for each member. For the last column, I used the updated forces in the unit-load calculation. A row with two members includes both of their deflection contributions.
+<div class="bridge-table-wrap" markdown="1">
 
-| Members | Force each (kN) | Stress each (MPa) | Midspan contribution (mm) |
-|---|---:|---:|---:|
-| $B_0B_1$, $B_5B_6$ | $+6.7798$ | $22.84$ | $0.22845$ |
-| $B_1B_2$, $B_4B_5$ | $+6.7798$ | $22.84$ | $0.22845$ |
-| $B_2B_3$, $B_3B_4$ | $+7.7207$ | $26.02$ | $0.43359$ |
-| $B_0T_1$, $T_4B_6$ | $-9.5880$ | $-32.31$ | $0.64615$ |
-| $T_1T_2$, $T_3T_4$ | $-8.5812$ | $-28.92$ | $0.72288$ |
-| $T_2T_3$ | $-8.1583$ | $-27.49$ | $0.27490$ |
-| $B_1T_1$, $B_5T_4$ | $+2.5731$ | $8.67$ | $0.00000$ |
-| $B_2T_1$, $B_4T_4$ | $+1.9249$ | $6.49$ | $0.06486$ |
-| $B_2T_2$, $B_4T_3$ | $+1.3289$ | $4.48$ | $-0.03731$ |
-| $B_3T_2$, $B_3T_3$ | $+1.3839$ | $4.66$ | $0.07772$ |
-| **Midspan deflection** | | | **$2.63968$** |
+| Joint on one side | Side-truss mass (kg) | Added mass (kg) | Weight (kN) | Pedestrians (kN) | Total down (kN) |
+|---|---:|---:|---:|---:|---:|
+| $B_0,\;B_6$ | $6.000$ | $10.583$ | $0.16268$ | $1.25000$ | $1.41268$ |
+| $B_1,\;B_5$ | $7.456$ | $14.098$ | $0.21144$ | $2.50000$ | $2.71144$ |
+| $B_2,\;B_4$ | $12.415$ | $14.098$ | $0.26009$ | $2.50000$ | $2.76009$ |
+| $B_3$ | $12.829$ | $14.098$ | $0.26416$ | $2.50000$ | $2.76416$ |
+| $T_1,\;T_4$ | $13.444$ | $7.135$ | $0.20188$ | $0.00000$ | $0.20188$ |
+| $T_2,\;T_3$ | $14.274$ | $10.649$ | $0.24450$ | $0.00000$ | $0.24450$ |
 
-**Yielding.** Using $A=296.77\,\mathrm{mm^2}$ and $\sigma=N/A$, the highest stress magnitude is $32.31\,\mathrm{MPa}$ in the inclined end posts. The minimum yield factor of safety is $345/32.31\approx10.68$.
+</div>
 
-**Euler buckling.** I used $P_{\mathrm{cr}}=\pi^2EI/(KL)^2$ with $K=1.0$ and the same assumed lateral restraint at the member ends. The Euler loads depend on the sections and unbraced lengths. I divided those loads by the updated compression forces.
-
-| Compression members | Force magnitude (kN) | Euler load (kN) | Factor of safety |
-|---|---:|---:|---:|
-| Inclined end posts | $9.5880$ | $29.06$ | $3.03$ |
-| Sloping top chord | $8.5812$ | $23.25$ | **$2.71$** |
-| Horizontal top chord | $8.1583$ | $58.13$ | $7.13$ |
-
-### Combined-load deflection
-
-The virtual unit-load forces $n_i$ stay the same because the truss geometry and supports are the same. I replaced the real forces $N_i$ with the combined-load forces in $\delta_{B_3}=\sum_i N_i n_i L_i/(EA)$. For example, the two sloping top-chord members each have $n_i=-0.79057$ and contribute together
+One side truss carries $15.00000+2.42533=17.42533\,\mathrm{kN}$. The resultant acts at midspan. Taking moments about the pin and summing vertical forces gives the reactions.
 
 <div class="bridge-equations">$$\begin{aligned}
-  \delta_{\mathrm{pair}} &=\frac{2(-8581.2)(-0.79057)(3162.28)}
-                              {(200{,}000)(296.77)}\\
-  &\approx 0.72288\,\mathrm{mm}.
+R_{B_6,y}(12)&=(17.42533)(6),\\
+R_{B_0,y}&=R_{B_6,y}=8.71267\,\mathrm{kN},\qquad R_{B_0,x}=0.
 \end{aligned}$$</div>
 
-The sum in the member table gives $2.64\,\mathrm{mm}$ downward at $B_3$. Checking the other deck joints gives $1.80\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.46\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. Midspan still governs.
+### Updated member forces and yielding
 
-With pedestrian load and the steel members’ self-weight, the truss meets the modeled requirements. The minimum factor of safety is **$2.71$** against a requirement of **$2.0$**, and the maximum deck deflection is **$2.64\,\mathrm{mm}$** against a limit of **$25\,\mathrm{mm}$**.
+I used the same method of joints as in the pedestrian-only analysis, with $P_j$ now equal to the total downward load in the table. At each joint I used $\sum_i N_i\Delta x_i/L_i + R_x=0$ and $\sum_i N_i\Delta y_i/L_i + R_y-P_j=0$. At $B_0$, for example, the two member forces are
+
+<div class="bridge-equations">$$\begin{aligned}
+0 &= 8.71267-1.41268+N_{B_0T_1}\frac{2}{\sqrt8},\\
+N_{B_0T_1}&=-10.3237\,\mathrm{kN},\\
+N_{B_0B_1}&=-N_{B_0T_1}\frac{2}{\sqrt8}=7.3000\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+Positive $N_i$ indicates tension. Each listed force and stress is for one member. The last column sums the midspan deflection contributions of all members in the row.
+
+<div class="bridge-table-wrap" markdown="1">
+
+| Members | $L_i$ (m) | $N_i$ (kN) | $\sigma_i$ (MPa) | $n_i$ | Contribution (mm) |
+|---|---:|---:|---:|---:|---:|
+| $B_0B_1,\;B_5B_6$ | $2.000$ | $7.3000$ | $24.60$ | $0.50000$ | $0.24598$ |
+| $B_1B_2,\;B_4B_5$ | $2.000$ | $7.3000$ | $24.60$ | $0.50000$ | $0.24598$ |
+| $B_2B_3,\;B_3B_4$ | $2.000$ | $8.3333$ | $28.08$ | $0.83333$ | $0.46799$ |
+| $B_0T_1,\;T_4B_6$ | $2.828$ | $-10.3237$ | $-34.79$ | $-0.70711$ | $0.69573$ |
+| $T_1T_2,\;T_3T_4$ | $3.162$ | $-9.2391$ | $-31.13$ | $-0.79057$ | $0.77830$ |
+| $T_2T_3$ | $2.000$ | $-8.7940$ | $-29.63$ | $-1.00000$ | $0.29632$ |
+| $B_1T_1,\;B_5T_4$ | $2.000$ | $2.7114$ | $9.14$ | $0.00000$ | $0.00000$ |
+| $B_2T_1,\;B_4T_4$ | $2.828$ | $2.0718$ | $6.98$ | $0.35355$ | $0.06981$ |
+| $B_2T_2,\;B_4T_3$ | $3.162$ | $1.3651$ | $4.60$ | $-0.26352$ | $-0.03833$ |
+| $B_3T_2,\;B_3T_3$ | $3.162$ | $1.4568$ | $4.91$ | $0.52705$ | $0.08182$ |
+
+</div>
+
+With $A=296.77\,\mathrm{mm^2}$, the maximum tensile stress is $28.08\,\mathrm{MPa}$ in $B_2B_3$ and $B_3B_4$. The maximum compressive stress magnitude is $34.79\,\mathrm{MPa}$ in the inclined end posts. Using $A_{\min}=2|N|/F_y$ gives a required area of $48.31\,\mathrm{mm^2}$ in tension and $59.85\,\mathrm{mm^2}$ in compression. The selected side-truss section has a minimum yield factor of safety of $345/34.79=9.92$.
+
+### Updated Euler buckling check
+
+I used pin-ended members with $K=1.0$ and assumed the brace points provide lateral restraint. With $E=200{,}000\,\mathrm{N/mm^2}$ and $I=117{,}793\,\mathrm{mm^4}$, the governing length is $L=\sqrt{10}\,\mathrm{m}$ for $T_1T_2$ and $T_3T_4$.
+
+<div class="bridge-equations">$$\begin{aligned}
+P_{\mathrm{cr}} &= \frac{\pi^2EI}{(KL)^2}
+                 = \frac{\pi^2(200{,}000)(117{,}793)}{(3162.28)^2}
+                 = 23.25\,\mathrm{kN},\\
+\mathrm{FoS}_{\mathrm{Euler}} &= \frac{23.25}{9.2391} = 2.52.
+\end{aligned}$$</div>
+
+| Compression members | $\lvert N_i\rvert$ (kN) | $P_{\mathrm{cr}}$ (kN) | Euler factor of safety |
+|---|---:|---:|---:|
+| $B_0T_1,\;T_4B_6$ | $10.3237$ | $29.06$ | $2.82$ |
+| $T_1T_2,\;T_3T_4$ | $9.2391$ | $23.25$ | $2.52$ |
+| $T_2T_3$ | $8.7940$ | $58.13$ | $6.61$ |
+
+### Updated vertical deflection
+
+For the side truss, the normalized unit-load forces $n_i$ are the same as in the pedestrian-only calculation because the truss geometry and supports are the same. I used the updated $N_i$ in $\delta_{B_3}=\sum_i N_i n_i L_i/(EA)$. For the two sloping chord members, both $N_i$ and $n_i$ are negative, so their contribution is downward.
+
+<div class="bridge-equations">$$\begin{aligned}
+\delta_{\mathrm{pair}} &=
+\frac{2(-9239.1)(-0.79057)(3162.28)}{(200{,}000)(296.77)}
+=0.77830\,\mathrm{mm},\\
+\delta_{B_3} &= 2.844\,\mathrm{mm}\ \text{downward}.
+\end{aligned}$$</div>
+
+Moving the unit load to the other deck joints gives $1.938\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.646\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. The midspan side-truss joint moves the most.
+
+To estimate deflection on the centerline of the walking surface, I also checked the $2.0\,\mathrm{m}$ crossbeam at $B_3$ as a simply supported beam. The interior station receives $5.0\,\mathrm{kN}$ of pedestrian load across the two sides. I spread that load uniformly over the crossbeam and added its own weight. The catalog properties of the beam are $I_b=740{,}892\,\mathrm{mm^4}$ and $S_b=19{,}501\,\mathrm{mm^3}$.
+
+<div class="bridge-equations">$$\begin{aligned}
+w &= \frac{5000\,\mathrm{N}}{2000\,\mathrm{mm}}
+   +0.06934\,\mathrm{N/mm}\\
+  &\approx 2.5693\,\mathrm{N/mm},\\
+M_{\max} &= \frac{w L_b^2}{8} = 1.285\,\mathrm{kN}\cdot\mathrm{m},\\
+\sigma_b &= \frac{M_{\max}}{S_b} = 65.88\,\mathrm{MPa},\\
+\mathrm{FoS}_{b} &= \frac{345}{65.88} = 5.24,\\
+\delta_b &= \frac{5w L_b^4}{384EI_b}=3.612\,\mathrm{mm},\\
+\delta_{\mathrm{centerline}} &= 2.844+3.612=6.456\,\mathrm{mm}.
+\end{aligned}$$</div>
+
+Under pedestrian loading and steel framing self-weight, the minimum factor of safety in these gravity checks is **$2.52$** from Euler buckling, above the **$2.0$ minimum**. The maximum estimated vertical deflection is **$6.46\,\mathrm{mm}$** at the deck centerline, below the **$25\,\mathrm{mm}$ limit**.
 
 </details>
+
+
+<details id="design-comparison" class="bridge-section" markdown="1">
+<summary><h2>Design comparison</h2></summary>
+
+I compared the Pratt and Pratt–Warren with the same $12\,\mathrm{m}$ span, $2.0\,\mathrm{m}$ width, steel sections, and pedestrian loads. Both have the same crossbeams and deck X-bracing. Each has ties at its upper joints and X-braces in all upper bays. I included each layout's own steel framing weight in its force and deflection checks.
+
+| Measure | Pratt | Pratt–Warren | Requirement |
+|---|---:|---:|---:|
+| Steel framing mass (kg) | $521.42$ | $494.46$ | |
+| Minimum Euler factor of safety | $2.41$ | $2.52$ | $\geq 2.0$ |
+| Midspan deck centerline deflection (mm) | $7.06$ | $6.46$ | $\leq 25$ |
+
+I chose the Pratt–Warren because it uses about $27\,\mathrm{kg}$ less steel framing and has $0.60\,\mathrm{mm}$ less calculated vertical deflection at the deck centerline. [Pratt–Warren calculations](#verification-with-self-weight)
+
+<details class="pratt-calculations" markdown="1">
+<summary>Show the Pratt calculations</summary>
+
+![Dimensioned 12 m Pratt truss elevation with the bottom joints B0 to B6 and top joints T1 to T5.]({{ '/assets/images/pratt-comparison-elevation.png' | relative_url }})
+
+#### Pratt mass
+
+Each side truss has $12\,\mathrm{m}$ of lower chord, $8\,\mathrm{m}$ of upper chord, five $2.5\,\mathrm{m}$ verticals, and six inclined members of length $\sqrt{2^2+2.5^2}=\sqrt{10.25}\,\mathrm{m}$. Across the width, the deck framing uses the same seven crossbeams and twelve X-brace diagonals as the Pratt–Warren. At the upper level the Pratt has five transverse ties and eight diagonals across four bays, all at the same elevation.
+
+<div class="bridge-equations">$$\begin{aligned}
+L_{\mathrm{sides}} &= 2(12+8+5(2.5)+6\sqrt{10.25})
+   =103.419\,\mathrm{m},\\
+L_{\mathrm{ties}} &= 5(2)=10.000\,\mathrm{m},\\
+L_{\mathrm{X,upper}} &= 8\sqrt8=22.627\,\mathrm{m},\\
+m_{\mathrm{steel}} &= \mu(103.419+12\sqrt8+10+8\sqrt8)+\mu_b(14)\\
+    &=521.42\,\mathrm{kg}.
+\end{aligned}$$</div>
+
+#### Pratt reactions, member forces, and Euler buckling
+
+I split each member's mass between its two joints as in the Pratt–Warren check. The Pratt framing adds $2.55757\,\mathrm{kN}$ per side. With $15.00000\,\mathrm{kN}$ of pedestrian load per side and a symmetric load pattern, both vertical reactions are $8.77879\,\mathrm{kN}$. The longitudinal horizontal reaction is zero.
+
+<div class="bridge-table-wrap" markdown="1">
+
+| Joint on one side | Side-truss mass (kg) | Added mass (kg) | Weight (kN) | Pedestrians (kN) | Total down (kN) |
+|---|---:|---:|---:|---:|---:|
+| $B_0,\;B_6$ | $6.464$ | $10.583$ | $0.16723$ | $1.25000$ | $1.41723$ |
+| $B_1,\;B_5$ | $8.077$ | $14.098$ | $0.21754$ | $2.50000$ | $2.71754$ |
+| $B_2,\;B_4$ | $12.055$ | $14.098$ | $0.25656$ | $2.50000$ | $2.75656$ |
+| $B_3$ | $16.034$ | $14.098$ | $0.29559$ | $2.50000$ | $2.79559$ |
+| $T_1,\;T_5$ | $13.548$ | $6.000$ | $0.19177$ | $0.00000$ | $0.19177$ |
+| $T_2,\;T_4$ | $12.055$ | $9.515$ | $0.21160$ | $0.00000$ | $0.21160$ |
+| $T_3$ | $8.077$ | $9.515$ | $0.17257$ | $0.00000$ | $0.17257$ |
+
+</div>
+
+At $B_0$, the vertical component of the end-post force balances the net upward load. The joint equations give
+
+<div class="bridge-equations">$$\begin{aligned}
+N_{B_0T_1} &= -(8.77879-1.41723)\frac{\sqrt{10.25}}{2.5}
+               =-9.4274\,\mathrm{kN},\\
+N_{B_0B_1} &= -N_{B_0T_1}\frac{2}{\sqrt{10.25}}
+               =5.8892\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+I solved the remaining joints using the same force-component equations. For the end posts, the pin-ended Euler load is $\pi^2(200{,}000)(117{,}793)/(3201.56)^2=22.68\,\mathrm{kN}$. Dividing by the compression force gives the governing factor of safety of $2.41$. The maximum axial stress magnitude is $35.85\,\mathrm{MPa}$ in $T_2T_3$ and $T_3T_4$, giving a minimum side-truss yield factor of safety of $345/35.85=9.62$.
+
+| Compression members | $\lvert N_i\rvert$ (kN) | $P_{\mathrm{cr}}$ (kN) | Euler factor of safety |
+|---|---:|---:|---:|
+| $B_0T_1,\;T_5B_6$ | $9.4274$ | $22.68$ | $2.41$ |
+| $T_1T_2,\;T_4T_5$ | $9.4510$ | $58.13$ | $6.15$ |
+| $T_2T_3,\;T_3T_4$ | $10.6383$ | $58.13$ | $5.46$ |
+| $B_2T_2,\;B_4T_4$ | $1.6957$ | $37.20$ | $21.94$ |
+| $B_3T_3$ | $0.1726$ | $37.20$ | $215.57$ |
+
+#### Pratt deflection
+
+A downward virtual load at $B_3$ gives a normalized upward reaction of $0.50$ at each support. Joint equilibrium gives $n_{B_0T_1}=-0.50\sqrt{10.25}/2.5=-0.64031$. The table shows the full virtual-work sum $\sum_i N_i n_i L_i/(EA)$ with $N_i$ in N and $L_i$ in mm in the calculation. Listed forces apply to a single member, and the last column includes every member in that row.
+
+| Members | $L_i$ (m) | $N_i$ (kN) | $n_i$ | Contribution (mm) |
+|---|---:|---:|---:|---:|
+| $B_0B_1,\;B_5B_6$ | $2.000$ | $5.8892$ | $0.40000$ | $0.15875$ |
+| $B_1B_2,\;B_4B_5$ | $2.000$ | $5.8892$ | $0.40000$ | $0.15875$ |
+| $B_2B_3,\;B_3B_4$ | $2.000$ | $9.4510$ | $0.80000$ | $0.50954$ |
+| $B_0T_1,\;T_5B_6$ | $3.202$ | $-9.4274$ | $-0.64031$ | $0.65121$ |
+| $T_1T_2,\;T_4T_5$ | $2.000$ | $-9.4510$ | $-0.80000$ | $0.50954$ |
+| $T_2T_3,\;T_3T_4$ | $2.000$ | $-10.6383$ | $-1.20000$ | $0.86032$ |
+| $B_1T_1,\;B_5T_5$ | $2.500$ | $2.7175$ | $0.00000$ | $0.00000$ |
+| $B_2T_2,\;B_4T_4$ | $2.500$ | $-1.6957$ | $-0.50000$ | $0.07142$ |
+| $B_3T_3$ | $2.500$ | $-0.1726$ | $0.00000$ | $0.00000$ |
+| $T_1B_2,\;T_5B_4$ | $3.202$ | $5.7017$ | $0.64031$ | $0.39385$ |
+| $T_2B_3,\;T_4B_3$ | $3.202$ | $1.9006$ | $0.64031$ | $0.13128$ |
+
+The sum gives $3.445\,\mathrm{mm}$ downward at $B_3$. Repeating the calculation gives $1.879\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.955\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. Adding the same $3.612\,\mathrm{mm}$ midspan crossbeam deflection gives $7.057\,\mathrm{mm}$ at the Pratt deck centerline.
+
+</details>
+
+</details>
+
 
 </section>
 
