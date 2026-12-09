@@ -204,6 +204,4 @@ I used **ASTM A500 Grade C steel** as the trial material. Its specified yield st
 | Tension | $B_2B_3$ and $B_3B_4$ | 7.08 | 41.06 |
 | Compression | $B_0T_1$ and $T_4B_6$ | 8.84 | 51.24 |
 
-The minimum areas use the unrounded member forces and $1\,\mathrm{MPa}=1\,\mathrm{N/mm^2}$. If one section is used for every member, the compression demand sets the larger minimum area for yielding. Young’s modulus $E$ comes into the later buckling and deflection checks, after a trial tube size is chosen.
-
 </section>
