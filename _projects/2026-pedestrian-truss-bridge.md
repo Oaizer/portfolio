@@ -230,4 +230,75 @@ The combined member length is **96.575 m** across both side trusses. Using **2 Ã
     \approx 240\,\mathrm{kg}.
 $$</div>
 
+## Vertical deflection
+
+I used the **unit-load method** to find how far the deck moves under the pedestrian load. The member-force analysis gives the real axial force $N_i$ in each member. A second set of forces comes from a virtual load placed at the joint where I want the displacement. [Virtual work method](https://temple.manifoldapp.org/read/structural-analysis/section/936c1221-e29a-431c-99ec-a4c25dc7b700)
+
+### Virtual load at midspan
+
+For the virtual case I applied a single $1.00\,\mathrm{kN}$ downward load at $B_3$. Taking moments about $B_0$ gives the roller reaction. Vertical equilibrium gives the pin reaction.
+
+![Virtual load diagram showing 1.00 kN downward at B3 and 0.50 kN upward at each support, 6.0 m from midspan.]({{ '/assets/images/bridge-unit-load.png' | relative_url }})
+
+<div class="bridge-equations">$$\begin{aligned}
+  R^{(v)}_{6y}(12)-1.00(6)&=0,\\
+  R^{(v)}_{6y}&=0.50\,\mathrm{kN},\\
+  R^{(v)}_{0y}&=1.00-0.50=0.50\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+I solved the same joint equilibrium equations as before, this time using the virtual load and its reactions. I divided each virtual member force by the applied $1.00\,\mathrm{kN}$ to get the dimensionless value $n_i$. Tension is positive and compression is negative in both load cases.
+
+### Worked member contribution
+
+At $B_0$, vertical equilibrium gives $n_{B_0T_1}=-0.50\sqrt{2}$. The vertical member $B_1T_1$ carries zero virtual force because $B_1$ has no vertical load in this case. At $T_1$, the inclined end post therefore contributes $+0.50$ to both force-component equations.
+
+<div class="bridge-equations">$$\begin{aligned}
+  0.50 + \frac{n_{B_2T_1}}{\sqrt{2}}
+       + \frac{3n_{T_1T_2}}{\sqrt{10}} &=0,\\
+  0.50 - \frac{n_{B_2T_1}}{\sqrt{2}}
+       + \frac{n_{T_1T_2}}{\sqrt{10}} &=0,\\
+  n_{T_1T_2} &= -\frac{\sqrt{10}}{4}\approx -0.79057.
+\end{aligned}$$</div>
+
+Under the real load, a member changes length by $N_iL_i/(EA)$. I multiplied that change by $n_i$ and added the contributions to find the displacement in the direction of the virtual load. For the trial tube I used $E=200{,}000\,\mathrm{N/mm^2}$ and $A=296.77\,\mathrm{mm^2}$.
+
+<div class="bridge-equations">$$\begin{aligned}
+  \delta_{B_3}&=\sum_i\frac{N_i n_i L_i}{EA},\\
+  \delta_{B_3}^{(T_1T_2)}
+    &=\frac{(-7905.7)(-0.79057)(3162.28)}
+            {(200{,}000)(296.77)}\\
+    &\approx 0.3330\,\mathrm{mm}.
+\end{aligned}$$</div>
+
+### Midspan sum
+
+The table shows all 19 members. Two members listed together have the same $L_i$, $N_i$, and $n_i$, and the contribution includes both. Lengths and real forces are displayed in meters and kN. I used mm and N in the calculation and summed the unrounded contributions.
+
+| Members | $L_i$ (m) | $N_i$ (kN) | $n_i$ | Contribution (mm) |
+|---|---:|---:|---:|---:|
+| $B_0B_1$, $B_5B_6$ | $2.000$ | $6.2500$ | $0.50000$ | $0.2106$ |
+| $B_1B_2$, $B_4B_5$ | $2.000$ | $6.2500$ | $0.50000$ | $0.2106$ |
+| $B_2B_3$, $B_3B_4$ | $2.000$ | $7.0833$ | $0.83333$ | $0.3978$ |
+| $B_0T_1$, $T_4B_6$ | $2.828$ | $-8.8388$ | $-0.70711$ | $0.5957$ |
+| $T_1T_2$, $T_3T_4$ | $3.162$ | $-7.9057$ | $-0.79057$ | $0.6660$ |
+| $T_2T_3$ | $2.000$ | $-7.5000$ | $-1.00000$ | $0.2527$ |
+| $B_1T_1$, $B_5T_4$ | $2.000$ | $2.5000$ | $0.00000$ | $0.0000$ |
+| $B_2T_1$, $B_4T_4$ | $2.828$ | $1.7678$ | $0.35355$ | $0.0596$ |
+| $B_2T_2$, $B_4T_3$ | $3.162$ | $1.3176$ | $-0.26352$ | $-0.0370$ |
+| $B_3T_2$, $B_3T_3$ | $3.162$ | $1.3176$ | $0.52705$ | $0.0740$ |
+| **Midspan deflection** | | | | **$2.4299$** |
+
+### Maximum deck deflection
+
+I repeated the calculation with the virtual load at $B_1$ and $B_2$. For a load at distance $x$ from the pin on the $12\,\mathrm{m}$ span, the normalized pin and roller reactions are $(12-x)/12$ and $x/12$, respectively. Symmetry gives the results at $B_5$ and $B_4$.
+
+| Joint | Downward deflection (mm) |
+|---|---:|
+| $B_0$, $B_6$ | $0.00$ |
+| $B_1$, $B_5$ | $1.67$ |
+| $B_2$, $B_4$ | $2.27$ |
+| $B_3$ | **$2.43$** |
+
+Midspan governs at **$2.43\,\mathrm{mm}$ downward**, below the **$25\,\mathrm{mm}$ limit** for the pedestrian load case.
+
 </section>
