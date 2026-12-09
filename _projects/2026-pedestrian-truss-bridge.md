@@ -291,7 +291,7 @@ The trial tube meets the **2.0 factor of safety** under pedestrian load. The [co
 <details id="lateral-bracing" class="bridge-section" markdown="1">
 <summary><h2>Lateral bracing</h2></summary>
 
-![Deck and upper plans showing X-bracing between the two side trusses. A transverse end-frame elevation shows a clear walkway opening and moment connections at the four corners.]({{ '/assets/images/bridge-transverse-bracing.png' | relative_url }})
+![Dimensioned deck and upper bracing plans showing the X-braces and joint labels. The transverse end-frame drawing labels the upper tie, side-truss post, deck crossbeam, walkway opening, and four moment connections.]({{ '/assets/images/bridge-bracing-plans.png' | relative_url }})
 
 The two side trusses are $2.0\,\mathrm{m}$ apart. Crossbeams connect them at every deck joint, with X-braces beneath the walking surface. Transverse ties and X-braces connect the upper chords. In each plan, the diagonals turn the bays into triangles so sideways movement requires the braces to stretch or shorten.
 
