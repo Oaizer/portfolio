@@ -54,7 +54,7 @@ The raised-center truss combines Pratt-style outer panels with Warren-style diag
 <details id="free-body-diagram" class="bridge-section" markdown="1">
 <summary><h2>Free-body diagram</h2></summary>
 
-![Pratt–Warren side truss with seven downward deck-joint loads, two upward support reactions, and zero horizontal reaction at the pin.]({{ '/assets/images/bridge-free-body-diagram.png' | relative_url }})
+![Pratt–Warren side truss with seven downward deck-joint loads, two upward support reactions, and zero horizontal reaction at the pin.]({{ '/assets/images/pedestrian-truss-loads.png' | relative_url }})
 
 The two side trusses share the 30 kN pedestrian load equally. For one truss, the equivalent deck-joint loads are **1.25 kN downward at each end joint** and **2.50 kN downward at each of the five interior joints**, totaling 15.00 kN. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. This load case covers pedestrian loading.
 
