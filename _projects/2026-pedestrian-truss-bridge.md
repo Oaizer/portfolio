@@ -223,7 +223,7 @@ The trial tube meets the **2.0 factor of safety** for this pedestrian load case 
 
 ## Structural mass calculation
 
-The combined member length is **96.575 m** across both side trusses. Using **2 × 2 × 0.065 in. square steel tube** for every member, the catalog mass per metre is **2.485 kg/m**. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
+The combined member length is **96.575 m** across both side trusses. Using **2 × 2 × 0.065 in. square steel tube** for every member, the catalog mass per meter is **2.485 kg/m**. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
 <div class="bridge-equations">$$
   m_{\mathrm{trusses}} = (96.575\,\mathrm{m})(2.485\,\mathrm{kg/m})
