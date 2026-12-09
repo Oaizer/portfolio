@@ -367,6 +367,84 @@ I compared the original Pratt with the selected Pratt–Warren using the same $1
 
 I chose the Pratt–Warren because it uses **about $17\,\mathrm{kg}$ less steel** for the two side trusses while meeting both targets under the pedestrian load. It also deflects $0.48\,\mathrm{mm}$ less at midspan.
 
+<details class="pratt-calculations" markdown="1">
+<summary>Show the Pratt calculations</summary>
+
+![Dimensioned 12 m Pratt truss elevation with the bottom joints B0 to B6 and top joints T1 to T5.]({{ '/assets/images/pratt-comparison-elevation.png' | relative_url }})
+
+### Pratt mass
+
+One side has six $2.0\,\mathrm{m}$ bottom-chord members, four $2.0\,\mathrm{m}$ top-chord members, five $2.5\,\mathrm{m}$ verticals, and six inclined members. Each inclined member has a $2.0\,\mathrm{m}$ run and a $2.5\,\mathrm{m}$ rise or drop.
+
+<div class="bridge-equations">$$\begin{aligned}
+  L_{\mathrm{side}} &= 6(2)+4(2)+5(2.5)+6\sqrt{2^2+2.5^2}\\
+  &\approx 51.709\,\mathrm{m},\\
+  m_{\mathrm{trusses}}
+  &=2(51.709\,\mathrm{m})(2.485\,\mathrm{kg/m})\\
+  &\approx 257\,\mathrm{kg}.
+\end{aligned}$$</div>
+
+### Pratt compression and buckling
+
+The pedestrian load gives $7.50\,\mathrm{kN}$ upward at each support. At $B_0$, the downward $1.25\,\mathrm{kN}$ joint load leaves a net $6.25\,\mathrm{kN}$ upward. The end post $B_0T_1$ is $3.2016\,\mathrm{m}$ long. If tension is positive, its vertical force component and the resulting axial force are
+
+<div class="bridge-equations">$$\begin{aligned}
+  \sum F_y &= 6.25 + N_{B_0T_1}\frac{2.5}{3.2016}=0,\\
+  N_{B_0T_1} &\approx -8.0039\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+I solved the other joints using the same force-component equations. For the end post, I used $K=1.0$, $E=200{,}000\,\mathrm{N/mm^2}$, and $I=117{,}793\,\mathrm{mm^4}$ with lateral restraint at both ends.
+
+<div class="bridge-equations">$$\begin{aligned}
+  P_E&=\frac{\pi^2EI}{(KL)^2}
+      =22.68\,\mathrm{kN},\\
+  P_n&=0.877P_E=19.89\,\mathrm{kN},\\
+  \mathrm{FoS}&=\frac{P_n}{\lvert N\rvert}
+            =\frac{19.89}{8.0039}\approx2.49.
+\end{aligned}$$</div>
+
+The compression pairs are listed below to show which governs. I used $P_n=0.877P_E$ for the end posts and verticals. For the shorter top-chord members, I used $P_n=A F_y(0.658^{F_y/F_E})$, with $F_E=P_E/A$ and $A=296.77\,\mathrm{mm^2}$. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
+
+| Compression pair | $\lvert N\rvert$ (kN) | $P_n$ (kN) | FoS |
+|---|---:|---:|---:|
+| $B_0T_1$, $T_5B_6$ | $8.0039$ | $19.89$ | $\mathbf{2.49}$ |
+| $T_1T_2$, $T_4T_5$ | $8.00$ | $48.99$ | $6.12$ |
+| $T_2T_3$, $T_3T_4$ | $9.00$ | $48.99$ | $5.44$ |
+| $B_2T_2$, $B_4T_4$ | $1.25$ | $32.63$ | $26.10$ |
+
+### Pratt deflection
+
+A virtual $1.00\,\mathrm{kN}$ load at $B_3$ gives an upward reaction of $0.50\,\mathrm{kN}$ at each support. Solving vertical equilibrium at $B_0$ again gives the normalized virtual end-post force $n_{B_0T_1}=-0.50(3.2016/2.5)\approx-0.64031$. With $N_i$ in N and $L_i$ in mm, the two end posts contribute the following amount to the midspan deflection.
+
+<div class="bridge-equations">$$\begin{aligned}
+  \delta_{B_3} &= \sum_i\frac{N_i n_i L_i}{EA},\\
+  \delta_{\mathrm{end\,posts}}
+  &=\frac{2(-8003.9)(-0.64031)(3201.6)}
+          {(200{,}000)(296.77)}\\
+  &\approx 0.5529\,\mathrm{mm}.
+\end{aligned}$$</div>
+
+The table accounts for all 21 members. For paired members, $L_i$, $N_i$, and $n_i$ apply to each member. The last column includes both contributions. I used unrounded values when summing the rows.
+
+| Members | $L_i$ (m) | $N_i$ (kN) | $n_i$ | Row sum (mm) |
+|---|---:|---:|---:|---:|
+| $B_0B_1$, $B_5B_6$ | $2.000$ | $5.0000$ | $0.40000$ | $0.1348$ |
+| $B_1B_2$, $B_4B_5$ | $2.000$ | $5.0000$ | $0.40000$ | $0.1348$ |
+| $B_2B_3$, $B_3B_4$ | $2.000$ | $8.0000$ | $0.80000$ | $0.4313$ |
+| $B_0T_1$, $T_5B_6$ | $3.202$ | $-8.0039$ | $-0.64031$ | $0.5529$ |
+| $T_1T_2$, $T_4T_5$ | $2.000$ | $-8.0000$ | $-0.80000$ | $0.4313$ |
+| $T_2T_3$, $T_3T_4$ | $2.000$ | $-9.0000$ | $-1.20000$ | $0.7278$ |
+| $B_1T_1$, $B_5T_5$ | $2.500$ | $2.5000$ | $0.00000$ | $0.0000$ |
+| $B_2T_2$, $B_4T_4$ | $2.500$ | $-1.2500$ | $-0.50000$ | $0.0526$ |
+| $B_3T_3$ | $2.500$ | $0.0000$ | $0.00000$ | $0.0000$ |
+| $T_1B_2$, $T_5B_4$ | $3.202$ | $4.8023$ | $0.64031$ | $0.3317$ |
+| $T_2B_3$, $T_4B_3$ | $3.202$ | $1.6008$ | $0.64031$ | $0.1106$ |
+| **Midspan deflection** | | | | **$2.9078$** |
+
+Repeating the unit-load calculation at the other deck joints gives $1.60\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.50\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. The largest deck deflection is **$2.91\,\mathrm{mm}$ downward at $B_3$**.
+
+</details>
+
 </details>
 
 </section>
