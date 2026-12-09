@@ -204,4 +204,21 @@ I used **ASTM A500 Grade C steel** as the trial material. Its specified yield st
 | Tension | $B_2B_3$ and $B_3B_4$ | 7.08 | 41.06 |
 | Compression | $B_0T_1$ and $T_4B_6$ | 8.84 | 51.24 |
 
+## Buckling check
+
+I modeled the truss members as pin-ended, with $K=1.0$. For this check I assumed lateral restraint at both ends of each compression member, so the unbraced length is the distance between its joints.
+
+The sloping top-chord members $T_1T_2$ and $T_3T_4$ govern. Each carries **7.91 kN in compression** over a **3.162 m** unbraced length. The required capacity for a factor of safety of 2.0 is **15.81 kN**, calculated from the unrounded force.
+
+The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A500 HSS**. Its gross area is **297 mm²**, and its second moment of area is $I=117{,}793\,\mathrm{mm^4}$. Using $E=200\,\mathrm{GPa}$, the tube’s elastic buckling load and nominal compressive capacity are
+
+<div class="bridge-equations">$$\begin{aligned}
+  P_E &= \frac{\pi^2EI}{(KL)^2} = 23.25\,\mathrm{kN}, \\
+  P_n &= 0.877P_E = 20.39\,\mathrm{kN}, \\
+  \mathrm{FoS}_{\mathrm{buckling}} &=
+    \frac{P_n}{\lvert N\rvert} = \frac{20.39}{7.91} \approx 2.58.
+\end{aligned}$$</div>
+
+The trial tube meets the **2.0 factor of safety** for this pedestrian load case and the assumed restraint. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
+
 </section>
