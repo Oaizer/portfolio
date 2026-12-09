@@ -188,4 +188,22 @@ The blue arrows in the joint diagrams show assumed tension directions toward the
 
 The largest tension is **7.08 kN** in the bottom chord on either side of midspan. The largest compression is **8.84 kN** in the two inclined end posts.
 
+## Material selection and yield check
+
+I used **ASTM A500 Grade C steel** as the trial material. Its specified yield strength is $F_y = 345\,\mathrm{MPa}$. I used the largest tensile and compressive forces from the pedestrian load case to find the minimum gross area for a **factor of safety of 2.0 against yielding**. [Steel Tube Institute material data](https://steeltubeinstitute.org/resources/astm-a500/)
+
+<div class="bridge-equations">$$\begin{aligned}
+  \lvert\sigma\rvert &= \frac{\lvert N\rvert}{A}, \\
+  \mathrm{FoS}_{\mathrm{yield}} &= \frac{F_y}{\lvert\sigma\rvert}
+    = \frac{F_y A}{\lvert N\rvert}, \\
+  A_{\min} &= \frac{2\lvert N\rvert}{F_y}.
+\end{aligned}$$</div>
+
+| Load case | Governing members | Force magnitude (kN) | Minimum area (mm²) |
+|---|---|---:|---:|
+| Tension | $B_2B_3$ and $B_3B_4$ | 7.08 | 41.06 |
+| Compression | $B_0T_1$ and $T_4B_6$ | 8.84 | 51.24 |
+
+The minimum areas use the unrounded member forces and $1\,\mathrm{MPa}=1\,\mathrm{N/mm^2}$. If one section is used for every member, the compression demand sets the larger minimum area for yielding. Young’s modulus $E$ comes into the later buckling and deflection checks, after a trial tube size is chosen.
+
 </section>
