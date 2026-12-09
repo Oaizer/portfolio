@@ -221,4 +221,28 @@ The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A50
 
 The trial tube meets the **2.0 factor of safety** for this pedestrian load case and the assumed restraint. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
 
+## Structural mass calculation
+
+I calculated mass by multiplying each member’s length by its section’s catalog mass per metre. The bridge has two identical side trusses, so I summed the member masses for one truss and doubled the result.
+
+| Member group | Count per truss | Combined length per truss (m) |
+|---|---:|---:|
+| Compression members | 5 | 13.981 |
+| Tension members | 14 | 34.306 |
+| **Total** | **19** | **48.287** |
+
+With one tube size for each group, $\mu_C$ is the compression tube’s mass per metre and $\mu_T$ is the tension tube’s mass per metre, both in $\mathrm{kg/m}$.
+
+<div class="bridge-equations">$$
+  m_{\mathrm{trusses}} = 2\bigl(13.981\,\mu_C + 34.306\,\mu_T\bigr)
+$$</div>
+
+The trial **2 × 2 × 0.065 in.** compression tube has a catalog mass of **2.485 kg/m**. Using it for all five compression members on each side gives
+
+<div class="bridge-equations">$$
+  m_{\mathrm{compression}} = 2(13.981)(2.485) = 69.49\,\mathrm{kg}.
+$$</div>
+
+The **69.49 kg** is the compression-member subtotal for both side trusses. The tension-member subtotal depends on the selected tension section. A whole-bridge mass would also include the deck, cross-bracing, and connections. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
+
 </section>
