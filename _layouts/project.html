@@ -15,6 +15,17 @@ layout: default
 
   {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
 
+  {% if page.results %}
+    <ul class="project-results" aria-label="Bridge results">
+      {% for result in page.results %}
+        <li><strong>{{ result.value | escape }}</strong><span>{{ result.label | escape }}</span></li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+  {% if page.portfolio_url %}
+    <p class="project-portfolio-note"><small>My real portfolio is at <a href="{{ page.portfolio_url | escape }}">{{ page.portfolio_url | remove_first: "https://" | escape }}</a>.</small></p>
+  {% endif %}
+
   <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}">
 
   {{ content }}

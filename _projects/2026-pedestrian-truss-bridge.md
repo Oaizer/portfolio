@@ -3,6 +3,14 @@ layout: project
 title: Pedestrian Truss Bridge
 description: A 12 m pedestrian bridge concept for ENGRD 2020.
 permalink: /projects/pedestrian-truss-bridge/
+results:
+  - value: 494.46 kg
+    label: Steel framing mass
+  - value: "2.52"
+    label: Minimum Euler factor of safety
+  - value: 6.46 mm
+    label: Estimated midspan deck-centerline deflection
+portfolio_url: https://ollieaizer.vercel.app
 technologies:
   - Engineering statics
   - LaTeX/TikZ
@@ -14,6 +22,30 @@ imagealt: Side elevation of the Pratt–Warren truss showing the 12 m span, 2 m 
   .project > .project-hero {
     aspect-ratio: auto;
     object-fit: contain;
+  }
+  .project > .project-results {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding-left: 0;
+    margin: 0 0 0.75rem;
+  }
+  .project-results strong {
+    display: block;
+    font-size: 1.4rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .project > .project-portfolio-note { margin-block: 0 1.25rem; }
+  @media (max-width: 540px) {
+    .project > .project-results { grid-template-columns: minmax(0, 1fr); }
+    .project-results li {
+      display: grid;
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: baseline;
+      column-gap: 0.5rem;
+    }
+    .project-results strong { font-size: 1.15rem; }
   }
   .bridge-section {
     border-top: 1px solid currentColor;
@@ -56,14 +88,27 @@ The raised-center truss combines Pratt-style outer panels with Warren-style diag
 
 ![Pratt–Warren side truss with seven downward deck-joint loads, two upward support reactions, and zero horizontal reaction at the pin.]({{ '/assets/images/pedestrian-truss-loads.png' | relative_url }})
 
-The two side trusses share the 30 kN pedestrian load equally. For one truss, the equivalent deck-joint loads are **1.25 kN downward at each end joint** and **2.50 kN downward at each of the five interior joints**, totaling 15.00 kN. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. This diagram shows the pedestrian-only baseline. The [combined-load check](#verification-with-self-weight) includes the framing weight.
+I treated the $30\,\mathrm{kN}$ pedestrian load as uniform over the $12\,\mathrm{m}$ span and shared equally by the two side trusses.
+
+<div class="bridge-equations">$$
+w_{\mathrm{side}} = \frac{30\,\mathrm{kN}}{2 \times 12\,\mathrm{m}} = 1.25\,\mathrm{kN/m}.
+$$</div>
+
+Each end joint carries half of its adjacent $2\,\mathrm{m}$ panel. Each interior joint carries half of each of its two adjacent panels.
+
+<div class="bridge-equations">$$\begin{aligned}
+P_{\mathrm{end}} &= (1.25\,\mathrm{kN/m})(1\,\mathrm{m}) = 1.25\,\mathrm{kN},\\
+P_{\mathrm{interior}} &= (1.25\,\mathrm{kN/m})(2\,\mathrm{m}) = 2.50\,\mathrm{kN}.
+\end{aligned}$$</div>
+
+The two end loads and five interior loads add to $15.00\,\mathrm{kN}$ downward per truss. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. The [combined-load check](#verification-with-self-weight) includes the framing weight.
 
 </details>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex-swap.min.css" integrity="sha384-/YlNbK67U4WeyjZpwGJd2C4H3Lm8gq0m47PFlrmuKj9TDQzW6HbfSbWI6gpHx2ol" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"
-  onload="renderMathInElement(document.querySelector('.bridge-analysis'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  onload="renderMathInElement(document.querySelector('.project'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
 
 <section class="bridge-analysis" markdown="1">
 
