@@ -197,8 +197,6 @@ I selected **ASTM A500 Grade C steel square hollow structural sections (HSS)** f
 | Bottom chord and webs (14) | 1½ × 1½ × ⅛ | 393.5 | 14.10 |
 | Top chord and end posts (5) | 2 × 2 × ⅛ | 541.9 | 19.33 |
 
-The dimensions are nominal. The area and radius of gyration are converted from the catalog properties for the A500 design wall thickness of 0.116 in. [Atlas Tube square HSS section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
-
 ### Axial stress and buckling
 
 The forces below come from the **pedestrian load case**, with 15 kN on each side truss. I calculated signed axial stress as $\sigma=N/A$ and compared the nominal member capacity with the magnitude of the service force. The course target for that ratio is **2.0**.
