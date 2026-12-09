@@ -511,10 +511,11 @@ The table gives the signed force and stress for each member. For the last column
 
 The virtual unit-load forces $n_i$ stay the same because the truss geometry and supports are the same. I replaced the real forces $N_i$ with the combined-load forces in $\delta_{B_3}=\sum_i N_i n_i L_i/(EA)$. For example, the two sloping top-chord members each have $n_i=-0.79057$ and contribute together
 
-<div class="bridge-equations">$$
-  \frac{2(-8581.2)(-0.79057)(3162.28)}
-       {(200{,}000)(296.77)} \approx 0.72288\,\mathrm{mm}.
-$$</div>
+<div class="bridge-equations">$$\begin{aligned}
+  \delta_{\mathrm{pair}} &=\frac{2(-8581.2)(-0.79057)(3162.28)}
+                              {(200{,}000)(296.77)}\\
+  &\approx 0.72288\,\mathrm{mm}.
+\end{aligned}$$</div>
 
 The sum in the member table gives $2.64\,\mathrm{mm}$ downward at $B_3$. Checking the other deck joints gives $1.80\,\mathrm{mm}$ at $B_1$ and $B_5$, $2.46\,\mathrm{mm}$ at $B_2$ and $B_4$, and zero at the supports. Midspan still governs.
 
