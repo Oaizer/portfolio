@@ -10,23 +10,53 @@ image: /assets/images/pedestrian-truss-bridge.png
 imagealt: Dimensioned side elevation of the raised-center Pratt–Warren truss with six deck panels, a pin, and a roller.
 ---
 
-## Design objective
+<style>
+  .bridge-section {
+    border-top: 1px solid currentColor;
+    border-top-color: color-mix(in srgb, currentColor 20%, transparent);
+    margin-block: 0.5rem;
+    scroll-margin-top: 5rem;
+  }
+  .bridge-section > summary {
+    display: list-item;
+    padding: 0.8rem 0;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .bridge-section > summary h2 {
+    display: inline;
+    margin: 0;
+    vertical-align: baseline;
+  }
+  .bridge-section :is(h3, h4)[id] { scroll-margin-top: 5rem; }
+</style>
+
+<details id="design-objective" class="bridge-section" markdown="1">
+<summary><h2>Design objective</h2></summary>
 
 Design a lightweight pedestrian bridge across a narrow gorge in Ithaca. The bridge spans 12 m, is 2.0 m wide, and is designed for a total pedestrian load of 30 kN shared equally by two longitudinal trusses.
 
 I wanted the bridge to balance visual appeal with structural strength. The raised center gives it a distinct silhouette, while the triangular bracing helps transfer loads from the deck to the supports.
 
-## Selected concept
+</details>
+
+<details id="selected-concept" class="bridge-section" markdown="1">
+<summary><h2>Selected concept</h2></summary>
 
 The raised-center truss combines Pratt-style outer panels with Warren-style diagonals through the middle. The deck is divided into six 2.0 m panels. The truss rises from 2.0 m at the outer posts to 3.0 m over the center, with a pin at one end and a roller at the other.
 
 The concept elevation was drawn in LaTeX/TikZ. Member sizing and final verification are in progress.
 
-## Free-body diagram
+</details>
+
+<details id="free-body-diagram" class="bridge-section" markdown="1">
+<summary><h2>Free-body diagram</h2></summary>
 
 ![Pratt–Warren side truss with seven downward deck-joint loads, two upward support reactions, and zero horizontal reaction at the pin.]({{ '/assets/images/bridge-free-body-diagram.png' | relative_url }})
 
 The two side trusses share the 30 kN pedestrian load equally. For one truss, the equivalent deck-joint loads are **1.25 kN downward at each end joint** and **2.50 kN downward at each of the five interior joints**, totaling 15.00 kN. The pin and roller each supply **7.50 kN upward**, and the pin's horizontal reaction is zero. This load case covers pedestrian loading. Member self-weight will be included in the final analysis.
+
+</details>
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex-swap.min.css" integrity="sha384-/YlNbK67U4WeyjZpwGJd2C4H3Lm8gq0m47PFlrmuKj9TDQzW6HbfSbWI6gpHx2ol" crossorigin="anonymous">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
@@ -35,7 +65,8 @@ The two side trusses share the 30 kN pedestrian load equally. For one truss, the
 
 <section class="bridge-analysis" markdown="1">
 
-## Member-force analysis
+<details id="member-force-analysis" class="bridge-section" markdown="1">
+<summary><h2>Member-force analysis</h2></summary>
 
 I used the method of joints to find all 19 axial member forces for one side truss under pedestrian loading.
 
@@ -188,7 +219,10 @@ The blue arrows in the joint diagrams show assumed tension directions toward the
 
 The largest tension is **7.08 kN** in the bottom chord on either side of midspan. The largest compression is **8.84 kN** in the two inclined end posts.
 
-## Material selection and yield check
+</details>
+
+<details id="material-selection-and-yield-check" class="bridge-section" markdown="1">
+<summary><h2>Material selection and yield check</h2></summary>
 
 I used **ASTM A500 Grade C steel** as the trial material. Its specified yield strength is $F_y = 345\,\mathrm{MPa}$. I used the largest tensile and compressive forces from the pedestrian load case to find the minimum gross area for a **factor of safety of 2.0 against yielding**. [Steel Tube Institute material data](https://steeltubeinstitute.org/resources/astm-a500/)
 
@@ -204,7 +238,10 @@ I used **ASTM A500 Grade C steel** as the trial material. Its specified yield st
 | Tension | $B_2B_3$ and $B_3B_4$ | 7.08 | 41.06 |
 | Compression | $B_0T_1$ and $T_4B_6$ | 8.84 | 51.24 |
 
-## Buckling check
+</details>
+
+<details id="buckling-check" class="bridge-section" markdown="1">
+<summary><h2>Buckling check</h2></summary>
 
 I modeled the truss members as pin-ended, with $K=1.0$. For this check I assumed lateral restraint at both ends of each compression member, so the unbraced length is the distance between its joints.
 
@@ -221,7 +258,10 @@ The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A50
 
 The trial tube meets the **2.0 factor of safety** for this pedestrian load case and the assumed restraint. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
 
-## Structural mass calculation
+</details>
+
+<details id="structural-mass-calculation" class="bridge-section" markdown="1">
+<summary><h2>Structural mass calculation</h2></summary>
 
 The combined member length is **96.575 m** across both side trusses. Using **2 × 2 × 0.065 in. square steel tube** for every member, the catalog mass per meter is **2.485 kg/m**. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
@@ -230,9 +270,12 @@ The combined member length is **96.575 m** across both side trusses. Using **2 �
     \approx 240\,\mathrm{kg}.
 $$</div>
 
-## Vertical deflection
+</details>
 
-I used the **unit-load method** to find how far the deck moves under the pedestrian load. The member-force analysis gives the real axial force $N_i$ in each member. A second set of forces comes from a virtual load placed at the joint where I want the displacement. [Virtual work method](https://temple.manifoldapp.org/read/structural-analysis/section/936c1221-e29a-431c-99ec-a4c25dc7b700)
+<details id="vertical-deflection" class="bridge-section" markdown="1">
+<summary><h2>Vertical deflection</h2></summary>
+
+I used the **unit-load method** to find how far the deck moves under the pedestrian load. The member-force analysis gives the real axial force $N_i$ in each member. A second set of forces comes from a virtual load placed at the joint where I want the displacement.
 
 ### Virtual load at midspan
 
@@ -301,4 +344,19 @@ I repeated the calculation with the virtual load at $B_1$ and $B_2$. For a load 
 
 Midspan governs at **$2.43\,\mathrm{mm}$ downward**, below the **$25\,\mathrm{mm}$ limit** for the pedestrian load case.
 
+</details>
+
 </section>
+
+<script>
+  function openLinkedBridgeSection() {
+    const target = document.getElementById(window.location.hash.slice(1));
+    const section = target?.closest("details.bridge-section");
+    if (section) {
+      section.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+  }
+  openLinkedBridgeSection();
+  window.addEventListener("hashchange", openLinkedBridgeSection);
+</script>
