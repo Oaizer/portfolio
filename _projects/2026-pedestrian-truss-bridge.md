@@ -441,7 +441,7 @@ Positive $N_i$ indicates tension. Each listed force and stress is for one member
 
 </div>
 
-With $A=296.77\,\mathrm{mm^2}$, the maximum tensile stress is $28.08\,\mathrm{MPa}$ in $B_2B_3$ and $B_3B_4$. The maximum compressive stress magnitude is $34.79\,\mathrm{MPa}$ in the inclined end posts. Using $A_{\min}=2|N|/F_y$ gives a required area of $48.31\,\mathrm{mm^2}$ in tension and $59.85\,\mathrm{mm^2}$ in compression. The selected side-truss section has a minimum yield factor of safety of $345/34.79=9.92$.
+With $A=296.77\,\mathrm{mm^2}$, the maximum tensile stress is $28.08\,\mathrm{MPa}$ in $B_2B_3$ and $B_3B_4$. The maximum compressive stress magnitude is $34.79\,\mathrm{MPa}$ in the inclined end posts. Using $A_{\min}=2\lvert N\rvert/F_y$ gives a required area of $48.31\,\mathrm{mm^2}$ in tension and $59.85\,\mathrm{mm^2}$ in compression. The selected side-truss section has a minimum yield factor of safety of $345/34.79=9.92$.
 
 ### Updated Euler buckling check
 
