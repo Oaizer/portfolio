@@ -18,4 +18,4 @@ Design a lightweight pedestrian bridge across a narrow gorge in Ithaca. The brid
 
 The raised-center truss combines Pratt-style outer panels with Warren-style diagonals through the middle. The deck is divided into six 2.0 m panels. The truss rises from 2.0 m at the outer posts to 3.0 m over the center, with a pin at one end and a roller at the other.
 
-The concept elevation was prepared with AI assistance and drawn in LaTeX/TikZ. Member sizing and final verification are in progress.
+The concept elevation was drawn in LaTeX/TikZ. Member sizing and final verification are in progress.
