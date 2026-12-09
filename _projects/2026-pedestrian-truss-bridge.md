@@ -209,10 +209,10 @@ The forces below come from the **pedestrian load case**, with 15 kN on each side
   \frac{F_y}{\lvert\sigma\rvert} &= \frac{345}{18.00} = 19.17.
 \end{aligned}$$</div>
 
-**Compression example.** The sloping top-chord member $T_1T_2$ carries 7.91 kN in compression. Its axial stress is $-14.59\,\mathrm{MPa}$. For this check, I assumed each compression member acts as pin-ended with $K=1.0$, with lateral restraint at the panel points so the unbraced length equals its joint-to-joint length. The 2 in. HSS has catalog wall slenderness $b/t=14.2$, below the AISC nonslender limit of 33.7 for this steel. The 3.162 m sloping member has $KL/r=163.6$, placing it on the elastic branch of the AISC column curve. [AISC 360-22, Sections B4 and E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
+**Compression example.** The sloping top-chord member $T_1T_2$ carries 7.91 kN in compression. Its axial stress is $-14.59\,\mathrm{MPa}$. For this check, I assumed pinned ends ($K=1.0$) and lateral restraint at the panel points, giving an unbraced length of 3.162 m. I used the elastic buckling equation to calculate its capacity. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
 
 <div class="bridge-equations">$$\begin{aligned}
-  F_e &= \frac{\pi^2 E}{(KL/r)^2} = 73.75\,\mathrm{MPa}, \\
+  F_e &= \pi^2 E\left(\frac{r}{KL}\right)^2 = 73.75\,\mathrm{MPa}, \\
   F_n &= 0.877F_e = 64.68\,\mathrm{MPa}, \\
   P_n &= F_n A = 35.05\,\mathrm{kN}, \\
   \frac{P_n}{\lvert N\rvert} &= \frac{35.05}{7.91} \approx 4.43.
