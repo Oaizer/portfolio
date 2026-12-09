@@ -226,7 +226,9 @@ The largest tension is **7.08 kN** in the bottom chord on either side of midspan
 <details id="material-selection-and-yield-check" class="bridge-section" markdown="1">
 <summary><h2>Material selection and yield check</h2></summary>
 
-I used **ASTM A500 Grade C steel** as the trial material. Its specified yield strength is $F_y = 345\,\mathrm{MPa}$. I used the largest tensile and compressive forces from the pedestrian load case to find the minimum gross area for a **factor of safety of 2.0 against yielding**. [Steel Tube Institute material data](https://steeltubeinstitute.org/resources/astm-a500/)
+I chose **ASTM A500 Grade C steel** because it is widely available as square structural tubing, has a specified yield strength of $345\,\mathrm{MPa}$, and can be welded using standard fabrication methods. For outdoor use, a protective finish such as hot-dip galvanizing would help protect the steel from corrosion. [Steel Tube Institute material data](https://steeltubeinstitute.org/resources/astm-a500/) · [FHWA corrosion guidance](https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/FHWA-HRT-24-127.pdf#page=4)
+
+I used the largest tensile and compressive forces from the pedestrian load case to find the minimum gross area for a **factor of safety of 2.0 against yielding**.
 
 <div class="bridge-equations">$$\begin{aligned}
   \lvert\sigma\rvert &= \frac{\lvert N\rvert}{A}, \\
@@ -345,6 +347,25 @@ I repeated the calculation with the virtual load at $B_1$ and $B_2$. For a load 
 | $B_3$ | **$2.43$** |
 
 Midspan governs at **$2.43\,\mathrm{mm}$ downward**, below the **$25\,\mathrm{mm}$ limit** for the pedestrian load case.
+
+</details>
+
+<details id="design-comparison" class="bridge-section" markdown="1">
+<summary><h2>Design comparison</h2></summary>
+
+I compared the original Pratt with the selected Pratt–Warren using the same $12\,\mathrm{m}$ span, square steel tube, pedestrian load, and support and restraint assumptions. The table reports the combined mass of both side trusses.
+
+| Metric | Pratt | Pratt–Warren | Target |
+|---|---:|---:|---:|
+| Truss mass (kg) | $257$ | $\mathbf{240}$ | Minimize |
+| Minimum buckling FoS | $2.49$ | $\mathbf{2.58}$ | $\geq 2.00$ |
+| Maximum deck deflection (mm) | $2.91$ | $\mathbf{2.43}$ | $\leq 25$ |
+
+**Buckling.** I divided the nominal capacity by the compressive force for each member. The Pratt’s end post governs at $19.89/8.00=2.49$. The Pratt–Warren’s sloping top chord governs at $20.39/7.91=2.58$.
+
+**Deflection.** I used the unit-load method for both layouts. Midspan governs in both, with $2.91\,\mathrm{mm}$ downward for the Pratt and $2.43\,\mathrm{mm}$ for the Pratt–Warren.
+
+I chose the Pratt–Warren because it uses **about $17\,\mathrm{kg}$ less steel** for the two side trusses while meeting both targets under the pedestrian load. It also deflects $0.48\,\mathrm{mm}$ less at midspan.
 
 </details>
 
