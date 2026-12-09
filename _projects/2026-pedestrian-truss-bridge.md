@@ -251,16 +251,15 @@ I modeled the truss members as pin-ended, with $K=1.0$. For this check I assumed
 
 The sloping top-chord members $T_1T_2$ and $T_3T_4$ govern. Each carries **7.91 kN in compression** over a **3.162 m** unbraced length. The required capacity for a factor of safety of 2.0 is **15.81 kN**, calculated from the unrounded force.
 
-The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A500 HSS**. Its gross area is **297 mm²**, and its second moment of area is $I=117{,}793\,\mathrm{mm^4}$. Using $E=200\,\mathrm{GPa}$, the tube’s elastic buckling load and nominal compressive capacity are
+The smallest-area passing square tube I found was **2 × 2 × 0.065 in. ASTM A500 HSS**. Its gross area is **297 mm²**, and its second moment of area is $I=117{,}793\,\mathrm{mm^4}$. I used $E=200\,\mathrm{GPa}$ to calculate the Euler critical load and factor of safety.
 
 <div class="bridge-equations">$$\begin{aligned}
-  P_E &= \frac{\pi^2EI}{(KL)^2} = 23.25\,\mathrm{kN}, \\
-  P_n &= 0.877P_E = 20.39\,\mathrm{kN}, \\
+  P_{\mathrm{cr}} &= \frac{\pi^2EI}{(KL)^2} = 23.25\,\mathrm{kN}, \\
   \mathrm{FoS}_{\mathrm{buckling}} &=
-    \frac{P_n}{\lvert N\rvert} = \frac{20.39}{7.91} \approx 2.58.
+    \frac{P_{\mathrm{cr}}}{\lvert N\rvert} = \frac{23.25}{7.91} \approx 2.94.
 \end{aligned}$$</div>
 
-The trial tube meets the **2.0 factor of safety** for this pedestrian load case and the assumed restraint. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
+The trial tube meets the **2.0 factor of safety** in the Euler buckling check for this pedestrian load case and the assumed restraint.
 
 </details>
 
@@ -358,10 +357,10 @@ I compared the original Pratt with the selected Pratt–Warren using the same $1
 | Metric | Pratt | Pratt–Warren | Target |
 |---|---:|---:|---:|
 | Truss mass (kg) | $257$ | $\mathbf{240}$ | Minimize |
-| Minimum buckling FoS | $2.49$ | $\mathbf{2.58}$ | $\geq 2.00$ |
+| Minimum Euler buckling FoS | $2.83$ | $\mathbf{2.94}$ | $\geq 2.00$ |
 | Maximum deck deflection (mm) | $2.91$ | $\mathbf{2.43}$ | $\leq 25$ |
 
-**Buckling.** I divided the nominal capacity by the compressive force for each member. The Pratt’s end post governs at $19.89/8.00=2.49$. The Pratt–Warren’s sloping top chord governs at $20.39/7.91=2.58$.
+**Buckling.** I divided the Euler critical load by the magnitude of the compressive force for each member. The Pratt’s end post governs at $22.68/8.00\approx2.83$. The Pratt–Warren’s sloping top chord governs at $23.25/7.91\approx2.94$.
 
 **Deflection.** I used the unit-load method for both layouts. Midspan governs in both, with $2.91\,\mathrm{mm}$ downward for the Pratt and $2.43\,\mathrm{mm}$ for the Pratt–Warren.
 
@@ -396,21 +395,20 @@ The pedestrian load gives $7.50\,\mathrm{kN}$ upward at each support. At $B_0$, 
 I solved the other joints using the same force-component equations. For the end post, I used $K=1.0$, $E=200{,}000\,\mathrm{N/mm^2}$, and $I=117{,}793\,\mathrm{mm^4}$ with lateral restraint at both ends.
 
 <div class="bridge-equations">$$\begin{aligned}
-  P_E&=\frac{\pi^2EI}{(KL)^2}
+  P_{\mathrm{cr}}&=\frac{\pi^2EI}{(KL)^2}
       =22.68\,\mathrm{kN},\\
-  P_n&=0.877P_E=19.89\,\mathrm{kN},\\
-  \mathrm{FoS}&=\frac{P_n}{\lvert N\rvert}
-            =\frac{19.89}{8.0039}\approx2.49.
+  \mathrm{FoS}&=\frac{P_{\mathrm{cr}}}{\lvert N\rvert}
+            =\frac{22.68}{8.0039}\approx2.83.
 \end{aligned}$$</div>
 
-The compression pairs are listed below to show which governs. I used $P_n=0.877P_E$ for the end posts and verticals. For the shorter top-chord members, I used $P_n=A F_y(0.658^{F_y/F_E})$, with $F_E=P_E/A$ and $A=296.77\,\mathrm{mm^2}$. [AISC 360-22, Section E3](https://www.aisc.org/aisc/publications/current-standards/aisc-360/)
+I applied the same Euler equation to every compression pair, using each member’s length and force. The end posts have the lowest factor of safety.
 
-| Compression pair | $\lvert N\rvert$ (kN) | $P_n$ (kN) | FoS |
+| Compression pair | $\lvert N\rvert$ (kN) | $P_{\mathrm{cr}}$ (kN) | FoS |
 |---|---:|---:|---:|
-| $B_0T_1$, $T_5B_6$ | $8.0039$ | $19.89$ | $\mathbf{2.49}$ |
-| $T_1T_2$, $T_4T_5$ | $8.00$ | $48.99$ | $6.12$ |
-| $T_2T_3$, $T_3T_4$ | $9.00$ | $48.99$ | $5.44$ |
-| $B_2T_2$, $B_4T_4$ | $1.25$ | $32.63$ | $26.10$ |
+| $B_0T_1$, $T_5B_6$ | $8.0039$ | $22.68$ | $\mathbf{2.83}$ |
+| $T_1T_2$, $T_4T_5$ | $8.00$ | $58.13$ | $7.27$ |
+| $T_2T_3$, $T_3T_4$ | $9.00$ | $58.13$ | $6.46$ |
+| $B_2T_2$, $B_4T_4$ | $1.25$ | $37.20$ | $29.76$ |
 
 ### Pratt deflection
 
