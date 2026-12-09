@@ -76,6 +76,30 @@ I used the method of joints to find all 19 axial member forces for one side trus
 
 The blue arrows in the joint diagrams show assumed tension directions toward the labeled neighboring joints. Orange arrows show external loads. Positive axial force $N$ means tension and negative means compression. For an inclined member of length $L$, its force components are $N(\Delta x/L)$ and $N(\Delta y/L)$. The coordinate changes $\Delta x$ and $\Delta y$ are measured from the joint being solved toward the neighboring joint. All forces in the equations are in kN.
 
+### Joint coordinates and in-plane rigidity
+
+For one side truss, I set the origin at the pin at $B_0$. The $x$ axis runs along the span toward the roller, and $y$ is measured upward from the deck joints.
+
+| Joint | $x$ (m) | $y$ (m) |
+|---|---:|---:|
+| $B_0$ | $0$ | $0$ |
+| $B_1$ | $2$ | $0$ |
+| $B_2$ | $4$ | $0$ |
+| $B_3$ | $6$ | $0$ |
+| $B_4$ | $8$ | $0$ |
+| $B_5$ | $10$ | $0$ |
+| $B_6$ | $12$ | $0$ |
+| $T_1$ | $2$ | $2$ |
+| $T_2$ | $5$ | $3$ |
+| $T_3$ | $7$ | $3$ |
+| $T_4$ | $10$ | $2$ |
+
+I calculated each member length from $L=\sqrt{(\Delta x)^2+(\Delta y)^2}$. From $T_1$ toward $T_2$, for example, the coordinate differences are $3\,\mathrm{m}$ and $1\,\mathrm{m}$. The length is $\sqrt{10}\,\mathrm{m}$, and the horizontal and vertical direction factors are $3/\sqrt{10}$ and $1/\sqrt{10}$.
+
+The side truss is a chain of triangles that share full edges. In the pin-jointed model, a triangle's three side lengths fix its shape. Starting with $B_0B_1T_1$, the next triangle shares $B_1T_1$ and fixes the position of $B_2$ through its two members to that edge. The same pattern continues along the span, so the truss cannot fold in its own plane without changing a member length. The pin provides two reaction components, and the roller provides one vertical reaction. Together they restrain rigid-body translation and rotation in the plane.
+
+Each joint supplies one horizontal and one vertical equilibrium equation. With $19$ member forces, $3$ reaction components, and $11$ joints, the count is $19+3=2(11)=22$. Together with the triangulated geometry and the support restraints, this makes the side truss statically determinate in its plane.
+
 ### Worked joints
 
 <style>
@@ -273,14 +297,48 @@ The two side trusses are $2.0\,\mathrm{m}$ apart. Crossbeams connect them at eve
 
 At the upper level, the braces carry lateral forces toward the transverse end frames at $x=2\,\mathrm{m}$ and $x=10\,\mathrm{m}$. The side-truss verticals, deck crossbeam, and upper tie at each of those stations form a frame with moment-resisting corners. This leaves the pedestrian opening clear. The frame transfers load to the braced deck and then to bearings that restrain transverse movement. The roller end can still move along the span.
 
-The upper bracing is placed at the chord joints to provide the lateral restraint assumed in the Euler check. That check uses the distance between adjacent joints as the unbraced length. Connection design and lateral load capacity are outside this analysis. [NSBA steel truss bridge analysis guide](https://www.aisc.org/media/4j2nedzg/g132-2024-guidelines-for-steel-truss-bridge-analysis_comp.pdf#page=21)
+The upper bracing is placed at the chord joints to provide the lateral restraint assumed in the Euler check. That check uses the distance between adjacent joints as the unbraced length.
 
 </details>
 
 <details id="structural-mass-calculation" class="bridge-section" markdown="1">
 <summary><h2>Structural mass calculation</h2></summary>
 
-I multiplied each member group's combined length by its catalog mass per meter. The side trusses, transverse upper ties, and X-braces use **2 × 2 × 0.065 in.** square HSS ($2.485\,\mathrm{kg/m}$). The deck crossbeams use **3 × 3 × 1/8 in.** square HSS ($7.069\,\mathrm{kg/m}$). Both are ASTM A500 Grade C steel. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
+I multiplied each member group's combined length by its catalog mass per meter. The side trusses, transverse upper ties, and X-braces use **2 × 2 × 0.065 in.** square HSS. The deck crossbeams use **3 × 3 × 1/8 in.** square HSS. Both are ASTM A500 Grade C steel. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
+
+### Catalog-to-SI conversions
+
+I used $1\,\mathrm{lb}=0.45359237\,\mathrm{kg}$, $1\,\mathrm{ft}=0.3048\,\mathrm{m}$, and $1\,\mathrm{in}=25.4\,\mathrm{mm}$.
+
+<div class="bridge-equations">$$\begin{aligned}
+\mu &= \frac{(1.67)(0.45359237)}{0.3048}
+    \approx 2.485\,\mathrm{kg/m},\\
+\mu_b &= \frac{(4.75)(0.45359237)}{0.3048}
+    \approx 7.069\,\mathrm{kg/m},\\
+A &= 0.46(25.4)^2 \approx 296.77\,\mathrm{mm^2},\\
+I &= 0.283(25.4)^4 \approx 117{,}793\,\mathrm{mm^4},\\
+I_b &= 1.78(25.4)^4 \approx 740{,}892\,\mathrm{mm^4},\\
+S_b &= 1.19(25.4)^3 \approx 19{,}501\,\mathrm{mm^3}.
+\end{aligned}$$</div>
+
+Here $\mu$, $A$, and $I$ are for the smaller tube. $\mu_b$, $I_b$, and $S_b$ are for the deck crossbeam.
+
+### Member-length subtotal
+
+| Members on one side | Count | Length subtotal (m) |
+|---|---:|---:|
+| Lower chord | $6$ | $6(2)$ |
+| Upper chord | $3$ | $2+2\sqrt{10}$ |
+| Verticals | $2$ | $2(2)$ |
+| Inclined end posts | $2$ | $2\sqrt{8}$ |
+| Interior diagonals | $6$ | $2\sqrt{8}+4\sqrt{10}$ |
+
+<div class="bridge-equations">$$\begin{aligned}
+L_{\mathrm{one\ side}} &= (18+4\sqrt{8}+6\sqrt{10})\,\mathrm{m}\\
+                       &\approx 48.287\,\mathrm{m},\\
+L_{\mathrm{both\ sides}} &= 2L_{\mathrm{one\ side}}
+                          \approx 96.575\,\mathrm{m}.
+\end{aligned}$$</div>
 
 There are seven $2\,\mathrm{m}$ deck crossbeams and four $2\,\mathrm{m}$ upper ties. The six deck bays and the center upper bay each have two diagonals of length $\sqrt{2^2+2^2}=\sqrt{8}\,\mathrm{m}$. Each of the two outer upper bays has two diagonals of length $\sqrt{3^2+2^2+1^2}=\sqrt{14}\,\mathrm{m}$ because the upper chord changes height by $1\,\mathrm{m}$.
 
@@ -445,14 +503,18 @@ With $A=296.77\,\mathrm{mm^2}$, the maximum tensile stress is $28.08\,\mathrm{MP
 
 ### Updated Euler buckling check
 
-I used pin-ended members with $K=1.0$ and assumed the brace points provide lateral restraint. With $E=200{,}000\,\mathrm{N/mm^2}$ and $I=117{,}793\,\mathrm{mm^4}$, the governing length is $L=\sqrt{10}\,\mathrm{m}$ for $T_1T_2$ and $T_3T_4$.
+I used pin-ended members with $K=1.0$ and assumed the brace points provide lateral restraint. For $T_1T_2$, the joint coordinates give $L=\sqrt{3^2+1^2}\,\mathrm{m}=3162.28\,\mathrm{mm}$. The combined-load compression force is $9239.1\,\mathrm{N}$. I used $E=200\,\mathrm{GPa}=200{,}000\,\mathrm{N/mm^2}$ and the converted catalog value of $I$.
 
 <div class="bridge-equations">$$\begin{aligned}
-P_{\mathrm{cr}} &= \frac{\pi^2EI}{(KL)^2}
-                 = \frac{\pi^2(200{,}000)(117{,}793)}{(3162.28)^2}
-                 = 23.25\,\mathrm{kN},\\
-\mathrm{FoS}_{\mathrm{Euler}} &= \frac{23.25}{9.2391} = 2.52.
+P_{\mathrm{cr}} &= \frac{\pi^2EI}{(KL)^2}\\
+ &= \frac{\pi^2(200{,}000\,\mathrm{N/mm^2})(117{,}793\,\mathrm{mm^4})}
+          {[(1.0)(3162.28\,\mathrm{mm})]^2}\\
+ &\approx 23{,}252\,\mathrm{N}=23.25\,\mathrm{kN},\\
+\mathrm{FoS}_{\mathrm{Euler}} &= \frac{23{,}252\,\mathrm{N}}{9239.1\,\mathrm{N}}
+ \approx 2.52.
 \end{aligned}$$</div>
+
+The reflected member $T_3T_4$ has the same length and force, so it has the same factor of safety.
 
 | Compression members | $\lvert N_i\rvert$ (kN) | $P_{\mathrm{cr}}$ (kN) | Euler factor of safety |
 |---|---:|---:|---:|
