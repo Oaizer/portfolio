@@ -223,26 +223,11 @@ The trial tube meets the **2.0 factor of safety** for this pedestrian load case 
 
 ## Structural mass calculation
 
-I calculated mass by multiplying each member’s length by its section’s catalog mass per metre. The bridge has two identical side trusses, so I summed the member masses for one truss and doubled the result.
-
-| Member group | Count per truss | Combined length per truss (m) |
-|---|---:|---:|
-| Compression members | 5 | 13.981 |
-| Tension members | 14 | 34.306 |
-| **Total** | **19** | **48.287** |
-
-With one tube size for each group, $\mu_C$ is the compression tube’s mass per metre and $\mu_T$ is the tension tube’s mass per metre, both in $\mathrm{kg/m}$.
+The combined member length is **96.575 m** across both side trusses. Using **2 × 2 × 0.065 in. square steel tube** for every member, the catalog mass per metre is **2.485 kg/m**. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
 <div class="bridge-equations">$$
-  m_{\mathrm{trusses}} = 2\bigl(13.981\,\mu_C + 34.306\,\mu_T\bigr)
+  m_{\mathrm{trusses}} = (96.575\,\mathrm{m})(2.485\,\mathrm{kg/m})
+    \approx 240\,\mathrm{kg}.
 $$</div>
-
-The trial **2 × 2 × 0.065 in.** compression tube has a catalog mass of **2.485 kg/m**. Using it for all five compression members on each side gives
-
-<div class="bridge-equations">$$
-  m_{\mathrm{compression}} = 2(13.981)(2.485) = 69.49\,\mathrm{kg}.
-$$</div>
-
-The **69.49 kg** is the compression-member subtotal for both side trusses. The tension-member subtotal depends on the selected tension section. A whole-bridge mass would also include the deck, cross-bracing, and connections. [Atlas Tube section properties](https://www.atlastube.com/wp-content/uploads/2018/04/A500-Square-Current.pdf)
 
 </section>
